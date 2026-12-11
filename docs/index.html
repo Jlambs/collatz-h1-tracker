@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collatz Row 314 · Height 1 Progress Visualizer</title>
+  <meta name="description" content="Live automated progress visualization for the remaining Collatz Row 314 Height 1 case (B = 82 + 288h, even h) on Principia." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">ROW 314 · H1</span>
+        <div>
+          <div class="brand-title">Collatz Height-One Frontier</div>
+          <div class="brand-sub" id="topbar-subtitle">Loading Principia state…</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Dashboard sections">
+        <a href="#overview">Overview</a>
+        <a href="#pipeline">Lean Spine</a>
+        <a href="#fronts">Remaining Work</a>
+        <a href="#anatomy">R1 &amp; R2 Anatomy</a>
+        <a href="#live-work">Live Feed</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="build-server-pill" title="Principia Lean build server">
+          <span class="dot"></span>
+          <span>Build server…</span>
+        </span>
+        <button class="btn-ghost" id="theme-toggle" type="button" title="Toggle light/dark theme">Theme</button>
+        <a class="btn-primary" id="principia-link" href="https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5" target="_blank" rel="noopener noreferrer">Principia ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO: OLD TRACKER VS LIVE H1 FRONTIER -->
+    <section id="overview" class="section">
+      <div class="hero-header">
+        <div>
+          <p class="eyebrow">Formal Proof Campaign · Auto-updated every 30 min via GitHub Actions</p>
+          <h1>Row 314 Height 1 Progress Visualizer</h1>
+          <p class="hero-lead">
+            Everything else in the three-row reduction (<code class="mono">Row 224</code>, <code class="mono">Row 303</code>, and <code class="mono">Row 314 h ≥ 2</code>) is covered on the Batch chain—leaving <strong class="mono">B = 82 + 288h</strong> (even <code class="mono">h</code>, i.e. <code class="mono">B ≡ 82 mod 576</code>) as the sole surviving height band. This dashboard unpacks what is actually happening inside that single band.
+          </p>
+        </div>
+        <div class="refresh-box">
+          <div class="refresh-label">Snapshot refreshed</div>
+          <div class="refresh-time mono" id="snapshot-age">—</div>
+          <div class="refresh-utc mono" id="snapshot-utc">—</div>
+          <a class="refresh-action" href="https://github.com/Jlambs/collatz-h1-tracker/actions" target="_blank" rel="noopener noreferrer">Run manual refresh in Actions ↗</a>
+        </div>
+      </div>
+
+      <div class="contrast-grid">
+        <article class="card card-muted">
+          <div class="card-head">
+            <span class="tag tag-warn">Old Principia Tracker</span>
+            <span class="mono small muted" id="old-tracker-frozen">Frozen at 13:45 UTC</span>
+          </div>
+          <h2>Why the old tracker looks stuck</h2>
+          <p class="muted">
+            The old Research Tracker counts coarse height bands across rows 224, 303, and 314 from <code class="mono">rankCriterion</code> theorems. Because every sub-progress inside Height 1 stays inside the same <code class="mono">1</code> band, it reports no movement:
+          </p>
+          <div class="old-rows" id="old-tracker-rows"></div>
+          <div class="old-meta mono small muted" id="old-tracker-meta"></div>
+        </article>
+
+        <article class="card card-accent">
+          <div class="card-head">
+            <span class="tag tag-live">Live H1 Frontier</span>
+            <span class="mono small" id="head-module-badge">Head: …</span>
+          </div>
+          <h2>What is actually moving inside Height 1</h2>
+          <div class="kpi-grid" id="hero-kpis"></div>
+        </article>
+      </div>
+
+      <div class="honest-callout" role="note">
+        <div class="callout-icon">!</div>
+        <div>
+          <strong>Mathematical honesty check: Envelope shrinkage ≠ % of Collatz proved.</strong>
+          Measured R1+R2 density is down to <span class="mono">≤ 0.0724%</span> of H1 parents (<span class="mono">0.0597%</span> R1 Shield + <span class="mono">0.0127%</span> R2 Discounted), and thin-list rebooking shifts R1 to <span class="mono">0.0222%</span>. However, the remaining H1 callback is still logically equivalent to the full Collatz conjecture, and finite cell unions hit a <span class="mono">Θ(1/√n)</span> merged-cover wall. Progress here means <em>tightening the exact formal obligation, isolating structural obstructions, and replacing finite cells with parametric/connectivity theorems</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: STACKED LEAN REDUCTION SPINE -->
+    <section id="pipeline" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">1 · Formal Verification Chain (Inspected Live from Principia)</p>
+          <h2>Stacked Lean Reduction Spine</h2>
+        </div>
+        <p class="section-desc">Click any Lean module node to inspect its live SHA-256, `0 sorry` status, parsed clauses, and direct source link.</p>
+      </div>
+
+      <div class="spine-wrap">
+        <div class="spine-track" id="spine-track"></div>
+      </div>
+
+      <div id="discovered-heads-wrap" class="discovered-wrap hidden">
+        <div class="discovered-title">Auto-discovered newer Row 314 / DirectOriginal Lean modules</div>
+        <div class="discovered-list" id="discovered-heads"></div>
+      </div>
+
+      <div class="inspector-panel card" id="spine-inspector">
+        <div class="inspector-empty">Select a module above to inspect its Lean declaration &amp; remaining clauses.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE 5 ATTACK FRONTS & 4 STRUCTURAL WALLS -->
+    <section id="fronts" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">2 · Remaining Obligations</p>
+          <h2>What Remains to Be Done on Row 314 Height 1</h2>
+        </div>
+        <p class="section-desc">The remaining work splits into 5 concrete research &amp; Lean formalization fronts. Click any front to filter the live Principia board below.</p>
+      </div>
+
+      <div class="fronts-grid" id="fronts-grid"></div>
+
+      <div class="walls-header">
+        <h3>Known Structural Walls (Why Finite Cells Alone Can’t Close H1)</h3>
+      </div>
+      <div class="walls-grid" id="walls-grid"></div>
+    </section>
+
+    <!-- SECTION 3: ANATOMY OF REMAINING H1 (R1 vs R2, RESIDUE MAP, CONCENTRATION) -->
+    <section id="anatomy" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">3 · Quantitative Map of the Target</p>
+          <h2>Anatomy of the Remaining H1 Space (<span class="mono">B = 82 + 288h</span>, even <span class="mono">h</span>)</h2>
+        </div>
+        <p class="section-desc">Combining Mali’s exact envelope audits (<code class="mono">n-6c3d1cf737</code>, <code class="mono">n-a6c370663c</code>) and Kelvin’s 24-bit Ray 40 census (<code class="mono">n-0200e1e7f1</code>).</p>
+      </div>
+
+      <div class="anatomy-grid">
+        <!-- Panel A: R1 vs R2 & Price Ladder -->
+        <article class="card">
+          <div class="card-head">
+            <h3>Envelope &amp; Wallet Price Ladder</h3>
+            <span class="mono small muted">ThreeBatchSeedRank.W</span>
+          </div>
+          <p class="small muted">
+            Every open H1 caller sits in either <strong>R1 (Shield)</strong> or <strong>R2 (Discounted)</strong>. Notice why R2 is qualitatively harder: its <code class="mono">fee' = 1</code> wallet cannot buy any Floor or Shield helper.
+          </p>
+          <div id="envelope-bars" class="chart-block"></div>
+          <div id="price-ladder" class="ladder-list"></div>
+        </article>
+
+        <!-- Panel B: 16x16 Even-h mod 512 Interactive Heatmap -->
+        <article class="card">
+          <div class="card-head">
+            <h3>256 Even-h Residue Map (<span class="mono">h mod 512</span>)</h3>
+            <div class="seg-control" id="residue-mode-toggle">
+              <button type="button" data-mode="r1" class="active">R1 Hotspots</button>
+              <button type="button" data-mode="v2">v₂(3h+2)</button>
+            </div>
+          </div>
+          <p class="small muted">
+            Each tile is one even residue <code class="mono">h ∈ {0, 2, …, 510} mod 512</code> (<code class="mono">B = 82 + 288h</code>). Hover any tile to inspect <code class="mono">B mod 147456</code> and its R1 / <code class="mono">v₂(3h+2)</code> profile.
+          </p>
+          <div class="residue-map-wrap">
+            <div class="residue-grid" id="residue-grid"></div>
+            <div class="residue-legend" id="residue-legend"></div>
+          </div>
+          <div class="residue-tooltip mono" id="residue-tooltip">Hover a cell to inspect <code class="mono">h mod 512</code>.</div>
+        </article>
+      </div>
+
+      <!-- Panel C: Source Concentration & Ray 40 Census -->
+      <article class="card mt-16">
+        <div class="card-head">
+          <h3>Where the Remaining Mass Concentrates</h3>
+          <div class="seg-control" id="conc-tab-toggle">
+            <button type="button" data-tab="r1lists" class="active">R1 Top Lists (37.6% in 1 list)</button>
+            <button type="button" data-tab="r2helpers">R2 Affine Helpers (69.3% in 2)</button>
+            <button type="button" data-tab="ray40">Ray 40 24-Bit Census</button>
+          </div>
+        </div>
+        <div id="concentration-panel" class="chart-block"></div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: LIVE AUTOMATED WORKSTREAMS -->
+    <section id="live-work" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">4 · Live Principia Feed</p>
+          <h2>Velocity, Active Parts &amp; Recent Landings</h2>
+        </div>
+        <p class="section-desc">Pulled automatically from Principia’s live board, file catalog, and research notes.</p>
+      </div>
+
+      <div class="card mb-16">
+        <div class="card-head">
+          <h3>Row 314 / H1 Lean Landing Velocity (Last 48 Hours UTC)</h3>
+          <div class="seg-control" id="velocity-mode-toggle">
+            <button type="button" data-vmode="hourly" class="active">48h Hourly Landings</button>
+            <button type="button" data-vmode="history">Snapshot Trend</button>
+          </div>
+        </div>
+        <div id="velocity-chart" class="velocity-chart"></div>
+      </div>
+
+      <div class="live-two-col">
+        <!-- Active Parts -->
+        <article class="card">
+          <div class="card-head">
+            <h3>Active H1 / Row 314 Parts (<span id="parts-count-badge">0</span>)</h3>
+            <input type="search" id="parts-search" class="search-input" placeholder="Filter parts, holders…" aria-label="Filter active parts" />
+          </div>
+          <div class="filter-chips" id="parts-filter-chips"></div>
+          <div class="scroll-list" id="active-parts-list"></div>
+        </article>
+
+        <!-- Recent Landings -->
+        <article class="card">
+          <div class="card-head">
+            <h3>Newest Row 314 / H1 Lean Files</h3>
+            <input type="search" id="landings-search" class="search-input" placeholder="Filter modules, authors…" aria-label="Filter recent landings" />
+          </div>
+          <div class="scroll-list" id="recent-landings-list"></div>
+        </article>
+      </div>
+
+      <!-- Critic & Notes -->
+      <div class="live-two-col mt-16">
+        <article class="card" id="critic-card">
+          <div class="card-head">
+            <h3>Latest Progress Critic Review</h3>
+            <span class="mono small muted" id="critic-date">—</span>
+          </div>
+          <div id="critic-body"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Recent H1 &amp; Row 314 Findings Notes</h3>
+            <a class="small mono" href="https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes" target="_blank" rel="noopener noreferrer">All notes ↗</a>
+          </div>
+          <div class="scroll-list compact" id="recent-notes-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Collatz Row 314 H1 Visualizer · Zero-dependency static site driven by <code class="mono">scripts/fetch_h1_snapshot.py</code></span>
+      <span class="mono small">Data: <a href="./data/snapshot.json">snapshot.json</a> · <a href="./data/history.json">history.json</a></span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

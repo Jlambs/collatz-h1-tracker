@@ -1,0 +1,17 @@
+[
+  {
+    "at": "2026-12-11T22:36:37Z",
+    "atMs": 1797028597094,
+    "row314Files": 2200,
+    "ledgerCoreRow314Files": 93,
+    "totalLeanFiles": 7492,
+    "ledgerProved": 2743,
+    "partsOpen": 152,
+    "partsHeld": 25,
+    "partsDone": 1686,
+    "h1PartsOpen": 103,
+    "h1PartsHeld": 26,
+    "frontierClauses": 15,
+    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier"
+  }
+]
