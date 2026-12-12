@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Collatz Row 314 · Height 1 Progress Visualizer</title>
   <meta name="description" content="Live automated progress visualization for the remaining Collatz Row 314 Height 1 case (B = 82 + 288h, even h) on Principia." />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261212-2" />
 </head>
 <body>
   <header class="topbar">
@@ -63,7 +63,9 @@
             <span class="tm-label">View snapshot</span>
             <div class="tm-btn-row">
               <button type="button" class="btn-ghost" id="tm-prev-btn" title="Older snapshot">◀</button>
-              <select id="view-snapshot-select" class="tm-select" aria-label="View snapshot"></select>
+              <select id="view-snapshot-select" class="tm-select" aria-label="View snapshot">
+                <option value="latest">Loading snapshots…</option>
+              </select>
               <button type="button" class="btn-ghost" id="tm-next-btn" title="Newer snapshot">▶</button>
               <button type="button" class="btn-ghost" id="tm-latest-btn">Latest</button>
             </div>
@@ -72,7 +74,9 @@
           <div class="tm-group">
             <span class="tm-label">Compare / Diff baseline</span>
             <div class="tm-btn-row">
-              <select id="compare-snapshot-select" class="tm-select" aria-label="Compare baseline snapshot"></select>
+              <select id="compare-snapshot-select" class="tm-select" aria-label="Compare baseline snapshot">
+                <option value="">Off (no diff)</option>
+              </select>
               <button type="button" class="chip" id="tm-vs-prev-btn">vs Previous</button>
               <button type="button" class="chip" id="tm-vs-earliest-btn">vs Earliest</button>
               <button type="button" class="chip hidden" id="tm-clear-diff-btn">Clear Diff ×</button>
@@ -316,6 +320,6 @@
     </div>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=20261212-2"></script>
 </body>
 </html>
