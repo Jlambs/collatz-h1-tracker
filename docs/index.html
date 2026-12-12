@@ -52,9 +52,66 @@
           <div class="refresh-label">Snapshot refreshed</div>
           <div class="refresh-time mono" id="snapshot-age">—</div>
           <div class="refresh-utc mono" id="snapshot-utc">—</div>
-          <a class="refresh-action" href="https://github.com/Jlambs/collatz-h1-tracker/actions" target="_blank" rel="noopener noreferrer">Run manual refresh in Actions ↗</a>
+          <a class="refresh-action" href="https://github.com/Jlambs/collatz-h1-tracker/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">Run manual refresh in Actions ↗</a>
         </div>
       </div>
+
+      <!-- TIME MACHINE & SNAPSHOT DIFF BAR -->
+      <div class="timemachine-bar card" id="timemachine-bar">
+        <div class="tm-top">
+          <div class="tm-group">
+            <span class="tm-label">View snapshot</span>
+            <div class="tm-btn-row">
+              <button type="button" class="btn-ghost" id="tm-prev-btn" title="Older snapshot">◀</button>
+              <select id="view-snapshot-select" class="tm-select" aria-label="View snapshot"></select>
+              <button type="button" class="btn-ghost" id="tm-next-btn" title="Newer snapshot">▶</button>
+              <button type="button" class="btn-ghost" id="tm-latest-btn">Latest</button>
+            </div>
+          </div>
+
+          <div class="tm-group">
+            <span class="tm-label">Compare / Diff baseline</span>
+            <div class="tm-btn-row">
+              <select id="compare-snapshot-select" class="tm-select" aria-label="Compare baseline snapshot"></select>
+              <button type="button" class="chip" id="tm-vs-prev-btn">vs Previous</button>
+              <button type="button" class="chip" id="tm-vs-earliest-btn">vs Earliest</button>
+              <button type="button" class="chip hidden" id="tm-clear-diff-btn">Clear Diff ×</button>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-dots" id="timeline-dots" aria-label="Snapshot timeline scrubber"></div>
+      </div>
+
+      <div class="archived-banner hidden" id="archived-banner" role="status">
+        <div>
+          <strong>Viewing archived snapshot:</strong> <span class="mono" id="archived-banner-time">—</span>
+        </div>
+        <button type="button" class="btn-primary" id="archived-return-btn">Jump to Latest</button>
+      </div>
+
+      <section class="diff-panel card hidden" id="diff-panel" aria-label="Snapshot diff comparison">
+        <div class="card-head">
+          <div>
+            <span class="tag tag-info">Snapshot Diff</span>
+            <h2 class="diff-heading" id="diff-heading">—</h2>
+          </div>
+          <div class="tm-btn-row">
+            <span class="mono small muted" id="diff-elapsed">—</span>
+            <button type="button" class="btn-ghost" id="diff-swap-btn">Swap A ↔ B</button>
+            <button type="button" class="btn-ghost" id="diff-close-btn">Close</button>
+          </div>
+        </div>
+        <div class="diff-kpi-grid" id="diff-kpis"></div>
+        <div class="diff-fronts-row" id="diff-fronts"></div>
+        <div class="card-head" style="margin-top:14px;">
+          <div class="seg-control" id="diff-tabs">
+            <button type="button" data-dtab="landings" class="active">New Lean Landings</button>
+            <button type="button" data-dtab="parts">Parts Changes</button>
+            <button type="button" data-dtab="spine">Spine &amp; Notes</button>
+          </div>
+        </div>
+        <div id="diff-tab-body" class="scroll-list compact"></div>
+      </section>
 
       <div class="contrast-grid">
         <article class="card card-muted">

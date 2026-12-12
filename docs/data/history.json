@@ -1,5 +1,7 @@
 [
   {
+    "id": "2026-12-11T22-36-37Z",
+    "snapshotFile": "snapshots/2026-12-11T22-36-37Z.json",
     "at": "2026-12-11T22:36:37Z",
     "atMs": 1797028597094,
     "row314Files": 2200,
@@ -12,9 +14,37 @@
     "h1PartsOpen": 103,
     "h1PartsHeld": 26,
     "frontierClauses": 15,
-    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier"
+    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier",
+    "frontCounts": {
+      "rank_tariff": {
+        "open": 19,
+        "held": 5
+      },
+      "other": {
+        "open": 48,
+        "held": 6
+      },
+      "mirror_rank": {
+        "open": 0,
+        "held": 1
+      },
+      "r2_comp5_pruning": {
+        "open": 15,
+        "held": 10
+      },
+      "parametric_mechanisms": {
+        "open": 12,
+        "held": 4
+      },
+      "wallet_connectivity": {
+        "open": 9,
+        "held": 0
+      }
+    }
   },
   {
+    "id": "2026-12-11T23-06-52Z",
+    "snapshotFile": "snapshots/2026-12-11T23-06-52Z.json",
     "at": "2026-12-11T23:06:52Z",
     "atMs": 1797030412596,
     "row314Files": 2233,
@@ -27,9 +57,37 @@
     "h1PartsOpen": 110,
     "h1PartsHeld": 23,
     "frontierClauses": 15,
-    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier"
+    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier",
+    "frontCounts": {
+      "rank_tariff": {
+        "open": 19,
+        "held": 7
+      },
+      "other": {
+        "open": 51,
+        "held": 4
+      },
+      "mirror_rank": {
+        "open": 1,
+        "held": 2
+      },
+      "r2_comp5_pruning": {
+        "open": 16,
+        "held": 7
+      },
+      "parametric_mechanisms": {
+        "open": 14,
+        "held": 3
+      },
+      "wallet_connectivity": {
+        "open": 9,
+        "held": 0
+      }
+    }
   },
   {
+    "id": "2026-12-11T23-32-36Z",
+    "snapshotFile": "snapshots/2026-12-11T23-32-36Z.json",
     "at": "2026-12-11T23:32:36Z",
     "atMs": 1797031956928,
     "row314Files": 2264,
@@ -42,9 +100,37 @@
     "h1PartsOpen": 110,
     "h1PartsHeld": 23,
     "frontierClauses": 15,
-    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier"
+    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier",
+    "frontCounts": {
+      "rank_tariff": {
+        "open": 19,
+        "held": 7
+      },
+      "other": {
+        "open": 54,
+        "held": 4
+      },
+      "r2_comp5_pruning": {
+        "open": 15,
+        "held": 4
+      },
+      "parametric_mechanisms": {
+        "open": 12,
+        "held": 6
+      },
+      "mirror_rank": {
+        "open": 1,
+        "held": 1
+      },
+      "wallet_connectivity": {
+        "open": 9,
+        "held": 1
+      }
+    }
   },
   {
+    "id": "2026-12-12T00-08-45Z",
+    "snapshotFile": "snapshots/2026-12-12T00-08-45Z.json",
     "at": "2026-12-12T00:08:45Z",
     "atMs": 1797034125044,
     "row314Files": 2303,
@@ -57,6 +143,75 @@
     "h1PartsOpen": 110,
     "h1PartsHeld": 27,
     "frontierClauses": 15,
-    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier"
+    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier",
+    "frontCounts": {
+      "rank_tariff": {
+        "open": 18,
+        "held": 7
+      },
+      "other": {
+        "open": 52,
+        "held": 7
+      },
+      "r2_comp5_pruning": {
+        "open": 18,
+        "held": 7
+      },
+      "parametric_mechanisms": {
+        "open": 12,
+        "held": 3
+      },
+      "wallet_connectivity": {
+        "open": 8,
+        "held": 2
+      },
+      "mirror_rank": {
+        "open": 2,
+        "held": 1
+      }
+    }
+  },
+  {
+    "id": "2026-12-12T00-38-09Z",
+    "snapshotFile": "snapshots/2026-12-12T00-38-09Z.json",
+    "at": "2026-12-12T00:38:09Z",
+    "atMs": 1797035889297,
+    "row314Files": 2327,
+    "ledgerCoreRow314Files": 93,
+    "totalLeanFiles": 7671,
+    "ledgerProved": 2743,
+    "partsOpen": 166,
+    "partsHeld": 37,
+    "partsDone": 1741,
+    "h1PartsOpen": 111,
+    "h1PartsHeld": 35,
+    "frontierClauses": 15,
+    "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier",
+    "frontCounts": {
+      "rank_tariff": {
+        "open": 18,
+        "held": 10
+      },
+      "other": {
+        "open": 53,
+        "held": 11
+      },
+      "r2_comp5_pruning": {
+        "open": 17,
+        "held": 7
+      },
+      "parametric_mechanisms": {
+        "open": 13,
+        "held": 3
+      },
+      "mirror_rank": {
+        "open": 2,
+        "held": 1
+      },
+      "wallet_connectivity": {
+        "open": 8,
+        "held": 3
+      }
+    }
   }
 ]

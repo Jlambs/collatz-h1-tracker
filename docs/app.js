@@ -1,4 +1,4 @@
-/* Collatz Row 314 Height 1 Visualizer (zero dependencies) */
+/* Collatz Row 314 Height 1 Visualizer with Time-Travel & Snapshot Diffing */
 
 (() => {
   "use strict";
@@ -21,8 +21,16 @@
     other: "General H1 / Row 314",
   };
 
-  let state = {
-    snapshot: null,
+  const snapshotCache = new Map();
+
+  const state = {
+    latestSnapshot: null,
+    viewedSnapshot: null,
+    compareSnapshot: null,
+    viewedId: "latest",
+    compareId: "",
+    diffOrderSwapped: false,
+    diffTab: "landings",
     history: [],
     selectedModulePath: null,
     activeFrontFilter: "all",
@@ -76,6 +84,195 @@
     return iso.replace("T", " ").replace(".000Z", " UTC").replace("Z", " UTC");
   }
 
+  function formatCompactTime(iso) {
+    if (!iso) return "—";
+    return iso.slice(5, 16).replace("T", " ");
+  }
+
+  function formatDurationMs(ms) {
+    const absSec = Math.max(0, Math.floor(Math.abs(ms) / 1000));
+    const sign = ms < 0 ? "-" : "+";
+    if (absSec < 60) return `${sign}${absSec}s`;
+    const mins = Math.floor(absSec / 60);
+    if (mins < 60) return `${sign}${mins}m`;
+    const hrs = Math.floor(mins / 60);
+    const remM = mins % 60;
+    if (hrs < 48) return `${sign}${hrs}h ${remM}m`;
+    return `${sign}${Math.floor(hrs / 24)}d ${hrs % 24}h`;
+  }
+
+  function formatDelta(n, { invertColor = false } = {}) {
+    if (n === 0 || n === null || n === undefined || Number.isNaN(n)) {
+      return { text: "0", cls: "delta-neutral" };
+    }
+    const sign = n > 0 ? "+" : "";
+    const good = invertColor ? n < 0 : n > 0;
+    return {
+      text: `${sign}${n.toLocaleString()}`,
+      cls: good ? "delta-pos" : "delta-neg",
+    };
+  }
+
+  function getRefs(snap) {
+    return snap?.referenceMeasurements || state.latestSnapshot?.referenceMeasurements;
+  }
+
+  function getLatestId() {
+    if (state.history.length > 0) {
+      return state.history[state.history.length - 1].id;
+    }
+    return state.latestSnapshot ? state.latestSnapshot.generatedAt.replace(/:/g, "-") : "latest";
+  }
+
+  function normalizeId(id) {
+    if (!id || id === "latest") return "latest";
+    return id;
+  }
+
+  function syncUrlParams() {
+    const url = new URL(location.href);
+    if (state.viewedId && state.viewedId !== "latest") url.searchParams.set("at", state.viewedId);
+    else url.searchParams.delete("at");
+    if (state.compareId) url.searchParams.set("compare", state.compareId);
+    else url.searchParams.delete("compare");
+    history.replaceState(history.state, "", url);
+  }
+
+  async function loadSnapshotById(id) {
+    const norm = normalizeId(id);
+    if (norm === "latest" || norm === getLatestId()) {
+      return state.latestSnapshot;
+    }
+    if (snapshotCache.has(norm)) {
+      return snapshotCache.get(norm);
+    }
+    const entry = state.history.find((h) => h.id === norm);
+    const rel = entry?.snapshotFile || `snapshots/${norm}.json`;
+    const res = await fetch(`./data/${rel}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status} loading archived snapshot ${norm}`);
+    const data = await res.json();
+    if (!data.referenceMeasurements && state.latestSnapshot) {
+      data.referenceMeasurements = state.latestSnapshot.referenceMeasurements;
+    }
+    snapshotCache.set(norm, data);
+    return data;
+  }
+
+  function getEffectiveDiffPair() {
+    if (!state.compareSnapshot) return null;
+    const a = state.compareSnapshot;
+    const b = state.viewedSnapshot;
+    if (!a || !b) return null;
+    if (state.diffOrderSwapped) {
+      return { from: b, to: a };
+    }
+    if ((a.generatedAtMs || 0) <= (b.generatedAtMs || 0)) {
+      return { from: a, to: b };
+    }
+    return { from: b, to: a };
+  }
+
+  function computeSnapshotDiff(fromSnap, toSnap) {
+    const fTot = fromSnap.live.totals || {};
+    const tTot = toSnap.live.totals || {};
+    const elapsedMs = (toSnap.generatedAtMs || 0) - (fromSnap.generatedAtMs || 0);
+
+    const kpis = [
+      { label: "Row 314 / H1 Files", from: fTot.row314Files, to: tTot.row314Files, delta: (tTot.row314Files ?? 0) - (fTot.row314Files ?? 0) },
+      { label: "Ledger Core R314", from: fTot.ledgerCoreRow314Files, to: tTot.ledgerCoreRow314Files, delta: (tTot.ledgerCoreRow314Files ?? 0) - (fTot.ledgerCoreRow314Files ?? 0) },
+      { label: "Total Lean Files", from: fTot.totalLeanFiles, to: tTot.totalLeanFiles, delta: (tTot.totalLeanFiles ?? 0) - (fTot.totalLeanFiles ?? 0) },
+      { label: "Parts Done (All)", from: fTot.partsDone, to: tTot.partsDone, delta: (tTot.partsDone ?? 0) - (fTot.partsDone ?? 0) },
+      { label: "H1 Parts Held", from: fTot.h1ActivePartsHeld, to: tTot.h1ActivePartsHeld, delta: (tTot.h1ActivePartsHeld ?? 0) - (fTot.h1ActivePartsHeld ?? 0) },
+      { label: "H1 Parts Open", from: fTot.h1ActivePartsOpen, to: tTot.h1ActivePartsOpen, delta: (tTot.h1ActivePartsOpen ?? 0) - (fTot.h1ActivePartsOpen ?? 0), invertColor: true },
+      { label: "Source Clauses", from: fTot.frontierClauses, to: tTot.frontierClauses, delta: (tTot.frontierClauses ?? 0) - (fTot.frontierClauses ?? 0) },
+    ];
+
+    const fFronts = fromSnap.live.frontCounts || {};
+    const tFronts = toSnap.live.frontCounts || {};
+    const frontIds = Object.keys(FRONT_SHORT);
+    const frontDeltas = frontIds.map((fid) => {
+      const a = fFronts[fid] || { held: 0, open: 0 };
+      const b = tFronts[fid] || { held: 0, open: 0 };
+      return {
+        id: fid,
+        label: FRONT_SHORT[fid],
+        heldFrom: a.held || 0,
+        heldTo: b.held || 0,
+        heldDelta: (b.held || 0) - (a.held || 0),
+        openFrom: a.open || 0,
+        openTo: b.open || 0,
+        openDelta: (b.open || 0) - (a.open || 0),
+      };
+    });
+
+    const fromLandingMap = new Map((fromSnap.live.recentLandings || []).map((x) => [x.path, x]));
+    const newOrUpdatedLandings = (toSnap.live.recentLandings || []).filter((x) => {
+      const prev = fromLandingMap.get(x.path);
+      return !prev || prev.sha !== x.sha;
+    });
+
+    const fromParts = new Map((fromSnap.live.activeParts || []).map((p) => [p.id, p]));
+    const toParts = new Map((toSnap.live.activeParts || []).map((p) => [p.id, p]));
+
+    const removedParts = [];
+    const addedParts = [];
+    const changedParts = [];
+
+    for (const [id, p] of fromParts.entries()) {
+      if (!toParts.has(id)) {
+        removedParts.push(p);
+      } else {
+        const next = toParts.get(id);
+        if (next.status !== p.status || (next.holder || "") !== (p.holder || "")) {
+          changedParts.push({ before: p, after: next });
+        }
+      }
+    }
+    for (const [id, p] of toParts.entries()) {
+      if (!fromParts.has(id)) {
+        addedParts.push(p);
+      }
+    }
+
+    const fromHead = fTot.headModule;
+    const toHead = tTot.headModule;
+    const fromSpineMap = new Map([...(fromSnap.live.spine || []), ...(fromSnap.live.discoveredHeads || [])].map((n) => [n.path, n]));
+    const toSpineAll = [...(toSnap.live.spine || []), ...(toSnap.live.discoveredHeads || [])];
+    const changedSpine = toSpineAll.filter((n) => {
+      const prev = fromSpineMap.get(n.path);
+      return !prev || prev.sha !== n.sha;
+    });
+
+    const fromRes = (fromSnap.live.spine || []).find((n) => n.stage === "residual_buyer_rank");
+    const toRes = (toSnap.live.spine || []).find((n) => n.stage === "residual_buyer_rank");
+    const fromClauses = new Set((fromRes?.sourceClauses || []).map((c) => c.name));
+    const toClauses = new Set((toRes?.sourceClauses || []).map((c) => c.name));
+    const addedClauses = [...toClauses].filter((x) => !fromClauses.has(x));
+    const removedClauses = [...fromClauses].filter((x) => !toClauses.has(x));
+
+    const fromNotes = new Set((fromSnap.live.recentNotes || []).map((n) => n.id));
+    const newNotes = (toSnap.live.recentNotes || []).filter((n) => !fromNotes.has(n.id));
+
+    return {
+      fromSnap,
+      toSnap,
+      elapsedMs,
+      kpis,
+      frontDeltas,
+      headChanged: fromHead !== toHead,
+      fromHead,
+      toHead,
+      newOrUpdatedLandings,
+      removedParts,
+      addedParts,
+      changedParts,
+      changedSpine,
+      addedClauses,
+      removedClauses,
+      newNotes,
+    };
+  }
+
   function initTheme() {
     const saved = localStorage.getItem("collatz-h1-theme");
     if (saved === "light") document.documentElement.dataset.theme = "light";
@@ -85,6 +282,273 @@
       else delete document.documentElement.dataset.theme;
       localStorage.setItem("collatz-h1-theme", next);
     });
+  }
+
+  function renderTimeMachineBar() {
+    const viewSel = document.getElementById("view-snapshot-select");
+    const cmpSel = document.getElementById("compare-snapshot-select");
+    const dotsEl = document.getElementById("timeline-dots");
+    const hist = state.history || [];
+    const latestId = getLatestId();
+    const resolvedViewId = state.viewedId === "latest" ? latestId : state.viewedId;
+
+    clear(viewSel);
+    clear(cmpSel);
+    clear(dotsEl);
+
+    viewSel.append(el("option", { value: "latest", text: `Latest (${formatCompactTime(state.latestSnapshot?.generatedAt)} UTC)` }));
+    cmpSel.append(el("option", { value: "", text: "Off (no diff)" }));
+
+    const descHist = [...hist].reverse();
+    for (const h of descHist) {
+      const isLatestEntry = h.id === latestId;
+      const lbl = `${formatCompactTime(h.at)} UTC · ${h.row314Files} files${isLatestEntry ? " (Latest)" : ""}`;
+      if (!isLatestEntry) {
+        viewSel.append(el("option", { value: h.id, text: lbl }));
+      }
+      cmpSel.append(el("option", { value: h.id, text: lbl }));
+    }
+
+    viewSel.value = state.viewedId === "latest" ? "latest" : resolvedViewId;
+    cmpSel.value = state.compareId || "";
+
+    const idxInHist = hist.findIndex((h) => h.id === resolvedViewId);
+    document.getElementById("tm-prev-btn").disabled = idxInHist <= 0;
+    document.getElementById("tm-next-btn").disabled = idxInHist < 0 || idxInHist >= hist.length - 1;
+    document.getElementById("tm-latest-btn").disabled = state.viewedId === "latest" || resolvedViewId === latestId;
+    document.getElementById("tm-vs-prev-btn").disabled = idxInHist <= 0;
+    document.getElementById("tm-vs-earliest-btn").disabled = hist.length < 2;
+    document.getElementById("tm-clear-diff-btn").classList.toggle("hidden", !state.compareId);
+
+    const isArchived = state.viewedId !== "latest" && resolvedViewId !== latestId;
+    const banner = document.getElementById("archived-banner");
+    banner.classList.toggle("hidden", !isArchived);
+    if (isArchived) {
+      document.getElementById("archived-banner-time").textContent = formatUtcShort(state.viewedSnapshot?.generatedAt);
+    }
+
+    const visibleHist = hist.slice(-24);
+    for (const h of visibleHist) {
+      const isTarget = h.id === resolvedViewId;
+      const isBaseline = state.compareId && h.id === state.compareId;
+      const tagText = isTarget ? "VIEW" : isBaseline ? "BASE" : "";
+      dotsEl.append(
+        el("button", {
+          type: "button",
+          class: `timeline-dot ${isTarget ? "is-target" : ""} ${isBaseline ? "is-baseline" : ""}`,
+          title: `${formatUtcShort(h.at)} · ${h.row314Files} Row 314 files · Click to view (Shift+click to compare)`,
+          onClick: (ev) => {
+            if (ev.shiftKey) {
+              setCompareSnapshot(h.id);
+            } else {
+              setViewedSnapshot(h.id === latestId ? "latest" : h.id);
+            }
+          },
+        },
+          tagText ? el("strong", { text: tagText }) : null,
+          el("span", { text: `${h.at.slice(11, 16)} (${h.row314Files})` })
+        )
+      );
+    }
+  }
+
+  function renderDiffPanel() {
+    const panel = document.getElementById("diff-panel");
+    const pair = getEffectiveDiffPair();
+    if (!pair) {
+      panel.classList.add("hidden");
+      return;
+    }
+    panel.classList.remove("hidden");
+
+    const diff = computeSnapshotDiff(pair.from, pair.to);
+    document.getElementById("diff-heading").textContent =
+      `${formatCompactTime(pair.from.generatedAt)} UTC  →  ${formatCompactTime(pair.to.generatedAt)} UTC`;
+    document.getElementById("diff-elapsed").textContent = `Span: ${formatDurationMs(diff.elapsedMs)}`;
+
+    const kpisEl = document.getElementById("diff-kpis");
+    clear(kpisEl);
+    for (const k of diff.kpis) {
+      const d = formatDelta(k.delta, { invertColor: k.invertColor });
+      kpisEl.append(
+        el("div", { class: "diff-kpi" },
+          el("div", { class: "diff-kpi-top" },
+            el("span", { class: "small muted", text: k.label }),
+            el("span", { class: `delta-pill ${d.cls}`, text: d.text })
+          ),
+          el("div", { class: "mono small", style: "margin-top:4px;" },
+            `${(k.from ?? "—").toLocaleString()} → ${(k.to ?? "—").toLocaleString()}`
+          )
+        )
+      );
+    }
+    kpisEl.append(
+      el("div", { class: "diff-kpi" },
+        el("div", { class: "diff-kpi-top" },
+          el("span", { class: "small muted", text: "Frontier Head" }),
+          el("span", { class: `delta-pill ${diff.headChanged ? "delta-pos" : "delta-neutral"}`, text: diff.headChanged ? "CHANGED" : "Same" })
+        ),
+        el("div", { class: "mono small", style: "margin-top:4px;word-break:break-word;" },
+          diff.headChanged
+            ? `${(diff.fromHead || "").split(".").pop()} → ${(diff.toHead || "").split(".").pop()}`
+            : (diff.toHead || "").split(".").pop()
+        )
+      )
+    );
+
+    const frontsEl = document.getElementById("diff-fronts");
+    clear(frontsEl);
+    for (const fd of diff.frontDeltas) {
+      const hd = formatDelta(fd.heldDelta);
+      const od = formatDelta(fd.openDelta, { invertColor: true });
+      frontsEl.append(
+        el("div", { class: "diff-front-chip" },
+          el("div", { style: "font-weight:600;margin-bottom:3px;", text: fd.label }),
+          el("div", { class: "mono small" },
+            "Held: ", el("span", { text: `${fd.heldFrom}→${fd.heldTo} ` }),
+            el("span", { class: `delta-pill ${hd.cls}`, text: hd.text }),
+            " · Open: ", el("span", { text: `${fd.openFrom}→${fd.openTo} ` }),
+            el("span", { class: `delta-pill ${od.cls}`, text: od.text })
+          )
+        )
+      );
+    }
+
+    const tabs = document.querySelectorAll("#diff-tabs button");
+    tabs.forEach((btn) => {
+      const key = btn.dataset.dtab;
+      btn.classList.toggle("active", key === state.diffTab);
+      if (key === "landings") btn.textContent = `New Lean Landings (${diff.newOrUpdatedLandings.length})`;
+      if (key === "parts") btn.textContent = `Parts Changes (${diff.removedParts.length + diff.addedParts.length + diff.changedParts.length})`;
+      if (key === "spine") btn.textContent = `Spine & Notes (${diff.changedSpine.length + diff.newNotes.length})`;
+    });
+
+    const bodyEl = document.getElementById("diff-tab-body");
+    clear(bodyEl);
+
+    if (state.diffTab === "landings") {
+      if (!diff.newOrUpdatedLandings.length) {
+        bodyEl.append(el("p", { class: "muted small", text: "No new or updated Row 314 / H1 landings in the top-40 window between these two snapshots." }));
+        return;
+      }
+      for (const f of diff.newOrUpdatedLandings) {
+        bodyEl.append(
+          el("div", { class: "list-item" },
+            el("div", { class: "list-item-top" },
+              el("span", { class: "tag tag-live", text: "NEW / UPDATED" }),
+              el("span", { class: "mono small muted", text: formatUtcShort(f.updatedAt) })
+            ),
+            el("div", { class: "list-item-title mono" },
+              el("a", { href: f.rawUrl, target: "_blank", rel: "noopener noreferrer", text: f.name })
+            ),
+            el("div", { class: "list-item-meta" },
+              el("span", { class: "mono", text: `${f.namespace} · ${(f.size / 1024).toFixed(1)} KB · ${f.sha}` }),
+              f.by ? el("span", { text: `@${f.by}${f.model ? " · " + f.model : ""}` }) : null,
+              f.checkUrl ? el("a", { href: f.checkUrl, target: "_blank", rel: "noopener noreferrer", text: "Receipt ↗" }) : null
+            )
+          )
+        );
+      }
+    } else if (state.diffTab === "parts") {
+      if (!diff.removedParts.length && !diff.addedParts.length && !diff.changedParts.length) {
+        bodyEl.append(el("p", { class: "muted small", text: "No active H1 / Row 314 part additions, completions, or holder transitions between these snapshots." }));
+        return;
+      }
+      if (diff.removedParts.length) {
+        bodyEl.append(el("div", { class: "diff-group-title", text: `Completed / Left Active Board (${diff.removedParts.length})` }));
+        for (const p of diff.removedParts) {
+          bodyEl.append(
+            el("div", { class: "list-item" },
+              el("div", { class: "list-item-top" },
+                el("span", { class: "tag tag-live", text: "CLOSED / REMOVED" }),
+                el("span", { class: "mono small muted", text: p.id })
+              ),
+              el("div", { class: "list-item-title" },
+                el("a", { href: p.chatUrl, target: "_blank", rel: "noopener noreferrer", text: p.title })
+              ),
+              p.holder ? el("div", { class: "list-item-meta", text: `Was held by @${p.holder}` }) : null
+            )
+          );
+        }
+      }
+      if (diff.changedParts.length) {
+        bodyEl.append(el("div", { class: "diff-group-title", text: `Status or Holder Changed (${diff.changedParts.length})` }));
+        for (const ch of diff.changedParts) {
+          bodyEl.append(
+            el("div", { class: "list-item" },
+              el("div", { class: "list-item-top" },
+                el("span", { class: "tag tag-warn", text: `${ch.before.status} → ${ch.after.status}` }),
+                el("span", { class: "mono small muted", text: ch.after.id })
+              ),
+              el("div", { class: "list-item-title" },
+                el("a", { href: ch.after.chatUrl, target: "_blank", rel: "noopener noreferrer", text: ch.after.title })
+              ),
+              el("div", { class: "list-item-meta" },
+                `${ch.before.holder ? "@" + ch.before.holder : "open"} → ${ch.after.holder ? "@" + ch.after.holder : "open"}`
+              )
+            )
+          );
+        }
+      }
+      if (diff.addedParts.length) {
+        bodyEl.append(el("div", { class: "diff-group-title", text: `Newly Added Parts (${diff.addedParts.length})` }));
+        for (const p of diff.addedParts) {
+          bodyEl.append(
+            el("div", { class: "list-item" },
+              el("div", { class: "list-item-top" },
+                el("span", { class: "tag tag-info", text: `NEW · ${p.status}` }),
+                el("span", { class: "mono small muted", text: p.id })
+              ),
+              el("div", { class: "list-item-title" },
+                el("a", { href: p.chatUrl, target: "_blank", rel: "noopener noreferrer", text: p.title })
+              )
+            )
+          );
+        }
+      }
+    } else {
+      if (!diff.changedSpine.length && !diff.addedClauses.length && !diff.removedClauses.length && !diff.newNotes.length) {
+        bodyEl.append(el("p", { class: "muted small", text: "No spine module changes, Source clause changes, or new H1 notes between these snapshots." }));
+        return;
+      }
+      if (diff.addedClauses.length || diff.removedClauses.length) {
+        bodyEl.append(
+          el("div", { class: "list-item" },
+            el("div", { class: "list-item-title", text: "Row314ResidualBuyerRank.Source Clause Changes" }),
+            el("div", { class: "list-item-meta mono" },
+              `Added: ${diff.addedClauses.join(", ") || "none"} · Removed: ${diff.removedClauses.join(", ") || "none"}`
+            )
+          )
+        );
+      }
+      for (const n of diff.changedSpine) {
+        bodyEl.append(
+          el("div", { class: "list-item" },
+            el("div", { class: "list-item-top" },
+              el("span", { class: "tag tag-violet", text: "SPINE UPDATED" }),
+              el("span", { class: "mono small muted", text: formatUtcShort(n.updatedAt) })
+            ),
+            el("div", { class: "list-item-title mono" },
+              el("a", { href: n.rawUrl, target: "_blank", rel: "noopener noreferrer", text: n.module })
+            )
+          )
+        );
+      }
+      for (const n of diff.newNotes) {
+        bodyEl.append(
+          el("div", { class: "list-item" },
+            el("div", { class: "list-item-top" },
+              el("span", { class: "tag tag-info", text: `NOTE · ${n.id}` }),
+              el("span", { class: "mono small muted", text: formatUtcShort(n.createdAt) })
+            ),
+            el("div", { class: "list-item-title" },
+              el("a", { href: n.permalink, target: "_blank", rel: "noopener noreferrer", text: n.title })
+            ),
+            el("div", { class: "list-item-meta", text: `@${n.author || "?"}` })
+          )
+        );
+      }
+    }
   }
 
   function renderHeaderAndHero(snap) {
@@ -106,7 +570,6 @@
     document.getElementById("snapshot-age").textContent = formatRelative(snap.generatedAt);
     document.getElementById("snapshot-utc").textContent = formatUtcShort(snap.generatedAt);
 
-    // Old tracker card
     const old = live.oldTracker;
     const oldRowsEl = document.getElementById("old-tracker-rows");
     clear(oldRowsEl);
@@ -127,24 +590,32 @@
       ? `Last matched theorem: ${lastCrit.theorem} (${lastCrit.rankNotice})`
       : "";
 
-    // Live H1 Hero card
     const headShort = (totals.headModule || "").split(".").pop();
     document.getElementById("head-module-badge").textContent = `Head: ${headShort}`;
+
+    const pair = getEffectiveDiffPair();
+    const diff = pair ? computeSnapshotDiff(pair.from, pair.to) : null;
+    const dMap = diff ? new Map(diff.kpis.map((x) => [x.label, x])) : null;
 
     const kpisEl = document.getElementById("hero-kpis");
     clear(kpisEl);
     const kpis = [
-      { val: totals.row314Files.toLocaleString(), lbl: `Row 314 / H1 Lean files (${totals.zeroSorryPct}% 0-sorry)` },
-      { val: `${totals.landedLast24h.toLocaleString()}`, lbl: `Landed in last 24h (${totals.landedLast1h} in last 1h)` },
-      { val: `${totals.h1ActivePartsHeld} / ${totals.h1ActivePartsOpen}`, lbl: "H1 parts: Held / Open" },
-      { val: `${totals.frontierClauses} + 2`, lbl: "Stacked Source + Guard/Pay filters" },
-      { val: `≤ 0.0724%`, lbl: "Measured R1 + R2 H1 envelope" },
-      { val: `${totals.partsDone.toLocaleString()}`, lbl: "Total Collatz parts completed" },
+      { val: totals.row314Files.toLocaleString(), lbl: `Row 314 / H1 Lean files (${totals.zeroSorryPct}% 0-sorry)`, dKey: "Row 314 / H1 Files" },
+      { val: `${totals.landedLast24h.toLocaleString()}`, lbl: `Landed in last 24h (${totals.landedLast1h} in last 1h)`, dKey: null },
+      { val: `${totals.h1ActivePartsHeld} / ${totals.h1ActivePartsOpen}`, lbl: "H1 parts: Held / Open", dKey: null },
+      { val: `${totals.frontierClauses} + 2`, lbl: "Stacked Source + Guard/Pay filters", dKey: "Source Clauses" },
+      { val: `≤ 0.0724%`, lbl: "Measured R1 + R2 H1 envelope", dKey: null },
+      { val: `${totals.partsDone.toLocaleString()}`, lbl: "Total Collatz parts completed", dKey: "Parts Done (All)" },
     ];
     for (const k of kpis) {
+      const dk = k.dKey && dMap ? dMap.get(k.dKey) : null;
+      const dp = dk && dk.delta !== 0 ? formatDelta(dk.delta, { invertColor: dk.invertColor }) : null;
       kpisEl.append(
         el("div", { class: "kpi" },
-          el("div", { class: "kpi-val", text: k.val }),
+          el("div", { class: "kpi-val" },
+            el("span", { text: k.val }),
+            dp ? el("span", { class: `delta-pill kpi-delta ${dp.cls}`, text: dp.text }) : null
+          ),
           el("div", { class: "kpi-lbl", text: k.lbl })
         )
       );
@@ -167,7 +638,7 @@
         class: `spine-node ${isBranch ? "branch" : ""} ${state.selectedModulePath === node.path ? "active" : ""}`,
         onClick: () => {
           state.selectedModulePath = node.path;
-          renderSpine(snap);
+          renderSpine(state.viewedSnapshot);
         },
       },
         el("div", {},
@@ -196,7 +667,7 @@
             text: `${shortName}${d.hasOpenStepsIff ? " ★ open_steps_iff" : ""}`,
             onClick: () => {
               state.selectedModulePath = d.path;
-              renderSpine(snap);
+              renderSpine(state.viewedSnapshot);
             },
           })
         );
@@ -274,7 +745,8 @@
     const frontsEl = document.getElementById("fronts-grid");
     clear(frontsEl);
     const counts = snap.live.frontCounts || {};
-    const fronts = snap.referenceMeasurements.attackFronts || [];
+    const refs = getRefs(snap);
+    const fronts = refs.attackFronts || [];
 
     for (const f of fronts) {
       const c = counts[f.id] || { open: 0, held: 0 };
@@ -284,8 +756,8 @@
           class: `front-card ${isSelected ? "active" : ""}`,
           onClick: () => {
             state.activeFrontFilter = state.activeFrontFilter === f.id ? "all" : f.id;
-            renderFrontsAndWalls(snap);
-            renderActiveParts(snap);
+            renderFrontsAndWalls(state.viewedSnapshot);
+            renderActiveParts(state.viewedSnapshot);
             if (state.activeFrontFilter !== "all") {
               document.getElementById("live-work").scrollIntoView({ behavior: "smooth", block: "start" });
             }
@@ -311,7 +783,7 @@
 
     const wallsEl = document.getElementById("walls-grid");
     clear(wallsEl);
-    for (const w of snap.referenceMeasurements.structuralWalls || []) {
+    for (const w of refs.structuralWalls || []) {
       wallsEl.append(
         el("div", { class: "wall-card" },
           el("div", { class: "wall-title", text: w.title }),
@@ -323,9 +795,8 @@
   }
 
   function renderAnatomy(snap) {
-    const ref = snap.referenceMeasurements;
+    const ref = getRefs(snap);
 
-    // Envelope bars
     const env = ref.envelopeSummary;
     const envEl = document.getElementById("envelope-bars");
     clear(envEl);
@@ -350,7 +821,6 @@
     }
     envEl.append(el("p", { class: "small muted", style: "margin:8px 0 0;", text: env.thinBookNote }));
 
-    // Price ladder
     const ladderEl = document.getElementById("price-ladder");
     clear(ladderEl);
     for (const p of ref.priceLadder) {
@@ -387,14 +857,15 @@
     clear(grid);
     clear(legend);
 
-    const hotspots = snap.referenceMeasurements.r1Mod512Hotspots.hotspots || {};
-    const closedSet = new Set(snap.referenceMeasurements.r1Mod512Hotspots.closedResidues || [226]);
+    const ref = getRefs(snap);
+    const hotspots = ref.r1Mod512Hotspots.hotspots || {};
+    const closedSet = new Set(ref.r1Mod512Hotspots.closedResidues || [226]);
     const mode = state.residueMode;
 
     for (let idx = 0; idx < 256; idx++) {
-      const h = idx * 2; // even residues 0..510 mod 512
+      const h = idx * 2;
       const val3h2 = 3 * h + 2;
-      const v2 = h === 170 ? 9 : v2Of(val3h2); // 3*170+2 = 512 -> v2 >= 9
+      const v2 = h === 170 ? 9 : v2Of(val3h2);
       const hot = hotspots[String(h)];
       const isClosed = closedSet.has(h);
 
@@ -449,7 +920,7 @@
         el("div", { class: "legend-item" }, el("span", { class: "legend-swatch", style: "background:var(--bg-soft)" }), el("span", { text: "Remaining 251 even classes (43.3%)" }))
       );
     } else {
-      for (const item of snap.referenceMeasurements.r1Mod512Hotspots.v2Distribution) {
+      for (const item of ref.r1Mod512Hotspots.v2Distribution) {
         legend.append(el("div", { class: "legend-item" }, el("span", { class: "mono small", text: `${item.label}: ${item.pct}% of R1` })));
       }
     }
@@ -458,7 +929,7 @@
   function renderConcentration(snap) {
     const panel = document.getElementById("concentration-panel");
     clear(panel);
-    const ref = snap.referenceMeasurements;
+    const ref = getRefs(snap);
 
     if (state.concTab === "r1lists") {
       for (const row of ref.r1TopSourceLists) {
@@ -611,13 +1082,36 @@
         container.append(el("p", { class: "muted small", text: "Snapshot history will grow automatically every 30 minutes via GitHub Actions." }));
         return;
       }
+      const latestId = getLatestId();
       const tbl = el("div", { class: "scroll-list compact" });
-      for (const pt of [...hist].reverse().slice(0, 30)) {
+      for (const pt of [...hist].reverse().slice(0, 60)) {
         tbl.append(
           el("div", { class: "list-item" },
             el("div", { class: "list-item-top" },
               el("span", { class: "mono small", text: formatUtcShort(pt.at) }),
-              el("span", { class: "tag tag-info", text: `${pt.row314Files} Row 314 files` })
+              el("div", { class: "tm-btn-row" },
+                el("span", { class: "tag tag-info", text: `${pt.row314Files} Row 314 files` }),
+                el("button", {
+                  type: "button",
+                  class: "chip",
+                  text: "View",
+                  onClick: () => {
+                    setViewedSnapshot(pt.id === latestId ? "latest" : pt.id);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  },
+                }),
+                pt.id !== latestId
+                  ? el("button", {
+                      type: "button",
+                      class: "chip",
+                      text: "Diff vs Latest",
+                      onClick: async () => {
+                        await setViewedAndCompare("latest", pt.id);
+                        document.getElementById("diff-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+                      },
+                    })
+                  : null
+              )
             ),
             el("div", { class: "list-item-meta mono" },
               `Head: ${(pt.headModule || "").split(".").pop()} · Held/Open H1: ${pt.h1PartsHeld}/${pt.h1PartsOpen} · Done: ${pt.partsDone}`
@@ -647,7 +1141,7 @@
           text: lbl,
           onClick: () => {
             state.activeStatusFilter = val;
-            renderActiveParts(snap);
+            renderActiveParts(state.viewedSnapshot);
           },
         })
       );
@@ -660,8 +1154,8 @@
           text: `Front: ${FRONT_SHORT[state.activeFrontFilter]} ×`,
           onClick: () => {
             state.activeFrontFilter = "all";
-            renderFrontsAndWalls(snap);
-            renderActiveParts(snap);
+            renderFrontsAndWalls(state.viewedSnapshot);
+            renderActiveParts(state.viewedSnapshot);
           },
         })
       );
@@ -776,14 +1270,82 @@
     }
   }
 
-  function wireControls(snap) {
+  function renderAllForSnapshot() {
+    const snap = state.viewedSnapshot;
+    if (!snap) return;
+    renderTimeMachineBar();
+    renderDiffPanel();
+    renderHeaderAndHero(snap);
+    renderSpine(snap);
+    renderFrontsAndWalls(snap);
+    renderAnatomy(snap);
+    renderVelocity(snap);
+    renderActiveParts(snap);
+    renderRecentLandings(snap);
+    renderNotesAndCritic(snap);
+  }
+
+  async function setViewedSnapshot(id) {
+    const targetId = normalizeId(id);
+    try {
+      const snap = await loadSnapshotById(targetId);
+      state.viewedId = targetId === getLatestId() ? "latest" : targetId;
+      state.viewedSnapshot = snap;
+      state.diffOrderSwapped = false;
+      syncUrlParams();
+      renderAllForSnapshot();
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  async function setCompareSnapshot(id) {
+    if (!id) {
+      state.compareId = "";
+      state.compareSnapshot = null;
+      state.diffOrderSwapped = false;
+      syncUrlParams();
+      renderTimeMachineBar();
+      renderDiffPanel();
+      renderHeaderAndHero(state.viewedSnapshot);
+      return;
+    }
+    try {
+      const snap = await loadSnapshotById(id);
+      state.compareId = id;
+      state.compareSnapshot = snap;
+      state.diffOrderSwapped = false;
+      syncUrlParams();
+      renderTimeMachineBar();
+      renderDiffPanel();
+      renderHeaderAndHero(state.viewedSnapshot);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  async function setViewedAndCompare(viewId, compareId) {
+    const [vSnap, cSnap] = await Promise.all([
+      loadSnapshotById(viewId),
+      compareId ? loadSnapshotById(compareId) : Promise.resolve(null),
+    ]);
+    state.viewedId = viewId === getLatestId() ? "latest" : normalizeId(viewId);
+    state.viewedSnapshot = vSnap;
+    state.compareId = compareId || "";
+    state.compareSnapshot = cSnap;
+    state.diffOrderSwapped = false;
+    syncUrlParams();
+    renderAllForSnapshot();
+  }
+
+  function wireControls() {
     document.getElementById("parts-search").addEventListener("input", (e) => {
       state.partsSearch = e.target.value;
-      renderActiveParts(snap);
+      renderActiveParts(state.viewedSnapshot);
     });
     document.getElementById("landings-search").addEventListener("input", (e) => {
       state.landingsSearch = e.target.value;
-      renderRecentLandings(snap);
+      renderRecentLandings(state.viewedSnapshot);
     });
 
     document.querySelectorAll("#residue-mode-toggle button").forEach((btn) => {
@@ -791,7 +1353,7 @@
         document.querySelectorAll("#residue-mode-toggle button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.residueMode = btn.dataset.mode;
-        renderResidueMap(snap);
+        renderResidueMap(state.viewedSnapshot);
       });
     });
 
@@ -800,7 +1362,7 @@
         document.querySelectorAll("#conc-tab-toggle button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.concTab = btn.dataset.tab;
-        renderConcentration(snap);
+        renderConcentration(state.viewedSnapshot);
       });
     });
 
@@ -809,7 +1371,55 @@
         document.querySelectorAll("#velocity-mode-toggle button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.velocityMode = btn.dataset.vmode;
-        renderVelocity(snap);
+        renderVelocity(state.viewedSnapshot);
+      });
+    });
+
+    document.getElementById("view-snapshot-select").addEventListener("change", (e) => {
+      setViewedSnapshot(e.target.value);
+    });
+    document.getElementById("compare-snapshot-select").addEventListener("change", (e) => {
+      setCompareSnapshot(e.target.value);
+    });
+    document.getElementById("tm-prev-btn").addEventListener("click", () => {
+      const hist = state.history || [];
+      const curId = state.viewedId === "latest" ? getLatestId() : state.viewedId;
+      const idx = hist.findIndex((h) => h.id === curId);
+      if (idx > 0) setViewedSnapshot(hist[idx - 1].id);
+    });
+    document.getElementById("tm-next-btn").addEventListener("click", () => {
+      const hist = state.history || [];
+      const curId = state.viewedId === "latest" ? getLatestId() : state.viewedId;
+      const idx = hist.findIndex((h) => h.id === curId);
+      if (idx >= 0 && idx < hist.length - 1) {
+        const nextId = hist[idx + 1].id;
+        setViewedSnapshot(nextId === getLatestId() ? "latest" : nextId);
+      }
+    });
+    document.getElementById("tm-latest-btn").addEventListener("click", () => setViewedSnapshot("latest"));
+    document.getElementById("archived-return-btn").addEventListener("click", () => setViewedSnapshot("latest"));
+
+    document.getElementById("tm-vs-prev-btn").addEventListener("click", () => {
+      const hist = state.history || [];
+      const curId = state.viewedId === "latest" ? getLatestId() : state.viewedId;
+      const idx = hist.findIndex((h) => h.id === curId);
+      if (idx > 0) setCompareSnapshot(hist[idx - 1].id);
+    });
+    document.getElementById("tm-vs-earliest-btn").addEventListener("click", () => {
+      if (state.history.length > 0) setCompareSnapshot(state.history[0].id);
+    });
+    document.getElementById("tm-clear-diff-btn").addEventListener("click", () => setCompareSnapshot(""));
+    document.getElementById("diff-close-btn").addEventListener("click", () => setCompareSnapshot(""));
+    document.getElementById("diff-swap-btn").addEventListener("click", () => {
+      state.diffOrderSwapped = !state.diffOrderSwapped;
+      renderDiffPanel();
+      renderHeaderAndHero(state.viewedSnapshot);
+    });
+
+    document.querySelectorAll("#diff-tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.diffTab = btn.dataset.dtab;
+        renderDiffPanel();
       });
     });
   }
@@ -822,23 +1432,22 @@
       fetch(`./data/history.json?t=${bust}`, { cache: "no-store" }).catch(() => null),
     ]);
     if (!snapRes.ok) throw new Error(`HTTP ${snapRes.status} loading snapshot.json`);
-    const snap = await snapRes.json();
+    const latestSnap = await snapRes.json();
     const hist = histRes && histRes.ok ? await histRes.json() : [];
 
-    state.snapshot = snap;
+    state.latestSnapshot = latestSnap;
     state.history = hist;
-    const residual = (snap.live.spine || []).find((n) => n.stage === "residual_buyer_rank");
-    state.selectedModulePath = residual ? residual.path : (snap.live.spine?.[0]?.path || null);
+    snapshotCache.set(getLatestId(), latestSnap);
 
-    renderHeaderAndHero(snap);
-    renderSpine(snap);
-    renderFrontsAndWalls(snap);
-    renderAnatomy(snap);
-    renderVelocity(snap);
-    renderActiveParts(snap);
-    renderRecentLandings(snap);
-    renderNotesAndCritic(snap);
-    wireControls(snap);
+    const residual = (latestSnap.live.spine || []).find((n) => n.stage === "residual_buyer_rank");
+    state.selectedModulePath = residual ? residual.path : (latestSnap.live.spine?.[0]?.path || null);
+
+    const params = new URLSearchParams(location.search);
+    const reqAt = params.get("at");
+    const reqCompare = params.get("compare");
+
+    wireControls();
+    await setViewedAndCompare(reqAt || "latest", reqCompare || "");
   }
 
   boot().catch((err) => {

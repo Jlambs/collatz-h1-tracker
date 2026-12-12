@@ -7,8 +7,10 @@ Produces compact, static JSON snapshots (`docs/data/snapshot.json` and
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -30,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "docs" / "data"
 SNAPSHOT_PATH = DATA_DIR / "snapshot.json"
 HISTORY_PATH = DATA_DIR / "history.json"
+SNAPSHOTS_DIR = DATA_DIR / "snapshots"
+MAX_ARCHIVED_SNAPSHOTS = 240
 
 ROW314_FILE_RE = re.compile(
     r"Row314|Shield|Batch|Ray40|Ray12|Floor127|Cell28|DirectOriginal|DriftZero|"
@@ -426,7 +430,118 @@ def build_reference_measurements() -> dict[str, Any]:
     }
 
 
-def main() -> None:
+def snapshot_id_from_iso(iso: str) -> str:
+    """Convert ISO-8601 timestamp into a filesystem- and URL-safe snapshot ID."""
+    return iso.replace(":", "-")
+
+
+def archive_snapshot(snapshot: dict[str, Any]) -> tuple[str, str]:
+    """Write a compact historical snapshot (without static referenceMeasurements)."""
+    SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+    snap_id = snapshot_id_from_iso(snapshot["generatedAt"])
+    rel_path = f"snapshots/{snap_id}.json"
+    out_path = DATA_DIR / rel_path
+    compact = {
+        "id": snap_id,
+        "generatedAt": snapshot["generatedAt"],
+        "generatedAtMs": snapshot["generatedAtMs"],
+        "project": snapshot.get("project"),
+        "live": snapshot["live"],
+    }
+    out_path.write_text(json.dumps(compact, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return snap_id, rel_path
+
+
+def point_from_snapshot(snapshot: dict[str, Any], snap_id: str, snap_rel: str) -> dict[str, Any]:
+    live = snapshot.get("live") or {}
+    totals = live.get("totals") or {}
+    return {
+        "id": snap_id,
+        "snapshotFile": snap_rel,
+        "at": snapshot["generatedAt"],
+        "atMs": snapshot.get("generatedAtMs") or 0,
+        "row314Files": totals.get("row314Files"),
+        "ledgerCoreRow314Files": totals.get("ledgerCoreRow314Files"),
+        "totalLeanFiles": totals.get("totalLeanFiles"),
+        "ledgerProved": totals.get("ledgerProved"),
+        "partsOpen": totals.get("partsOpen"),
+        "partsHeld": totals.get("partsHeld"),
+        "partsDone": totals.get("partsDone"),
+        "h1PartsOpen": totals.get("h1ActivePartsOpen"),
+        "h1PartsHeld": totals.get("h1ActivePartsHeld"),
+        "frontierClauses": totals.get("frontierClauses"),
+        "headModule": totals.get("headModule"),
+        "frontCounts": live.get("frontCounts") or {},
+    }
+
+
+def load_history() -> list[dict[str, Any]]:
+    if not HISTORY_PATH.exists():
+        return []
+    try:
+        data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def prune_history_and_archives(history: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep newest 160 entries verbatim and thin older ones if > MAX_ARCHIVED_SNAPSHOTS."""
+    by_id: dict[str, dict[str, Any]] = {}
+    for entry in history:
+        eid = entry.get("id") or (snapshot_id_from_iso(entry["at"]) if entry.get("at") else None)
+        if not eid:
+            continue
+        entry["id"] = eid
+        if not entry.get("snapshotFile") and (SNAPSHOTS_DIR / f"{eid}.json").exists():
+            entry["snapshotFile"] = f"snapshots/{eid}.json"
+        by_id[eid] = entry
+
+    ordered = sorted(by_id.values(), key=lambda x: x.get("atMs") or 0)
+    if len(ordered) > MAX_ARCHIVED_SNAPSHOTS:
+        keep_recent = 160
+        older = ordered[:-keep_recent]
+        newer = ordered[-keep_recent:]
+        budget = MAX_ARCHIVED_SNAPSHOTS - keep_recent
+        step = max(1, len(older) // max(1, budget))
+        thinned = [older[i] for i in range(0, len(older), step)][:budget]
+        ordered = thinned + newer
+
+    if SNAPSHOTS_DIR.exists():
+        keep_files = {Path(e["snapshotFile"]).name for e in ordered if e.get("snapshotFile")}
+        for p in SNAPSHOTS_DIR.glob("*.json"):
+            if p.name not in keep_files:
+                p.unlink(missing_ok=True)
+    return ordered
+
+
+def backfill_from_git() -> None:
+    """Backfill compact snapshot archives and history entries from local git history."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+    log_out = subprocess.check_output(
+        ["git", "-C", str(ROOT), "log", "--reverse", "--format=%H", "--", "docs/data/snapshot.json"],
+        text=True,
+    )
+    commits = [line.strip() for line in log_out.splitlines() if line.strip()]
+    history = load_history()
+    count = 0
+    for sha in commits:
+        raw = subprocess.check_output(
+            ["git", "-C", str(ROOT), "show", f"{sha}:docs/data/snapshot.json"],
+            text=True,
+            encoding="utf-8",
+        )
+        snap = json.loads(raw)
+        snap_id, snap_rel = archive_snapshot(snap)
+        history.append(point_from_snapshot(snap, snap_id, snap_rel))
+        count += 1
+    ordered = prune_history_and_archives(history)
+    HISTORY_PATH.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Backfilled {count} git commits -> {len(ordered)} history entries in {HISTORY_PATH}")
+
+
+def fetch_live_snapshot() -> None:
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     now_ms = int(now.timestamp() * 1000)
@@ -742,29 +857,10 @@ def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Update rolling history
-    history: list[dict[str, Any]] = []
-    if HISTORY_PATH.exists():
-        try:
-            history = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            history = []
-
-    point = {
-        "at": now_iso,
-        "atMs": now_ms,
-        "row314Files": len(row314_files),
-        "ledgerCoreRow314Files": len(ledger_core_r314),
-        "totalLeanFiles": len(all_files),
-        "ledgerProved": totals.get("ledger_proved"),
-        "partsOpen": totals.get("parts_open"),
-        "partsHeld": totals.get("parts_held"),
-        "partsDone": totals.get("parts_done"),
-        "h1PartsOpen": snapshot["live"]["totals"]["h1ActivePartsOpen"],
-        "h1PartsHeld": snapshot["live"]["totals"]["h1ActivePartsHeld"],
-        "frontierClauses": frontier_clause_count,
-        "headModule": head_module,
-    }
+    # Archive snapshot and update rolling history
+    history = load_history()
+    snap_id = snapshot_id_from_iso(now_iso)
+    point = point_from_snapshot(snapshot, snap_id, f"snapshots/{snap_id}.json")
 
     should_append = True
     if history:
@@ -777,21 +873,32 @@ def main() -> None:
             and last.get("h1PartsHeld") == point["h1PartsHeld"]
             and last.get("headModule") == point["headModule"]
         )
-        if elapsed_ms < 15 * 60 * 1000 and same_metrics:
+        if elapsed_ms < 15 * 60 * 1000 and same_metrics and last.get("snapshotFile"):
             should_append = False
 
-    if should_append:
+    if should_append or not HISTORY_PATH.exists():
+        archive_snapshot(snapshot)
         history.append(point)
-        history = history[-500:]
-        HISTORY_PATH.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    elif not HISTORY_PATH.exists():
-        HISTORY_PATH.write_text(json.dumps([point], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        ordered = prune_history_and_archives(history)
+        HISTORY_PATH.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(
         f"Wrote {SNAPSHOT_PATH} ({SNAPSHOT_PATH.stat().st_size:,} bytes): "
         f"head={head_module}, row314Files={len(row314_files)}, "
         f"h1Parts={len(h1_parts)}, clauses={frontier_clause_count}"
     )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Fetch or backfill Collatz Row 314 H1 snapshots.")
+    parser.add_argument("--backfill-git", action="store_true", help="Archive historical commits of docs/data/snapshot.json from git.")
+    parser.add_argument("--backfill-only", action="store_true", help="Only run git backfill without fetching live endpoints.")
+    args = parser.parse_args()
+
+    if args.backfill_git or args.backfill_only:
+        backfill_from_git()
+    if not args.backfill_only:
+        fetch_live_snapshot()
 
 
 if __name__ == "__main__":
