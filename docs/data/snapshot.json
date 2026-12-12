@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T03:19:04Z",
-  "generatedAtMs": 1797045544588,
+  "generatedAt": "2026-12-12T03:23:05Z",
+  "generatedAtMs": 1797045785754,
   "project": {
     "id": "21101d29c1c16bddbe4be7f9951c8db5",
     "title": "Collatz Conjecture — Row 314 Height 1",
@@ -9,18 +9,18 @@
   "live": {
     "totals": {
       "ledgerProved": 2743,
-      "partsOpen": 217,
-      "partsHeld": 40,
-      "partsDone": 1827,
-      "totalLeanFiles": 7801,
-      "row314Files": 2419,
+      "partsOpen": 220,
+      "partsHeld": 41,
+      "partsDone": 1829,
+      "totalLeanFiles": 7803,
+      "row314Files": 2421,
       "ledgerCoreRow314Files": 93,
-      "communityRow314Files": 2326,
+      "communityRow314Files": 2328,
       "zeroSorryPct": 100.0,
-      "landedLast24h": 2122,
-      "landedLast6h": 307,
-      "landedLast1h": 29,
-      "h1ActivePartsOpen": 149,
+      "landedLast24h": 2124,
+      "landedLast6h": 308,
+      "landedLast1h": 28,
+      "h1ActivePartsOpen": 150,
       "h1ActivePartsHeld": 32,
       "frontierClauses": 15,
       "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier"
@@ -30,8 +30,8 @@
       "busy": true,
       "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c",
       "checksTotal": 9000,
-      "checksWaiting": 36,
-      "checksLanded": 5638
+      "checksWaiting": 32,
+      "checksLanded": 5640
     },
     "steer": {
       "by": "erichou",
@@ -64,7 +64,7 @@
         "notice": "unmapped",
         "detail": "Exact height coverage awaits a case link."
       },
-      "trackerRevision": "bffd6df3d4dfc927a17e97d1",
+      "trackerRevision": "8ec89e53077eb95689bed1bd",
       "trackerUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/tracker"
     },
     "spine": [
@@ -560,10 +560,10 @@
     "frontCounts": {
       "rank_tariff": {
         "open": 24,
-        "held": 5
+        "held": 4
       },
       "other": {
-        "open": 55,
+        "open": 56,
         "held": 9
       },
       "parametric_mechanisms": {
@@ -571,12 +571,12 @@
         "held": 6
       },
       "r2_comp5_pruning": {
-        "open": 26,
+        "open": 27,
         "held": 6
       },
       "wallet_connectivity": {
-        "open": 24,
-        "held": 6
+        "open": 23,
+        "held": 7
       },
       "mirror_rank": {
         "open": 2,
@@ -667,8 +667,8 @@
         "status": "held",
         "kind": "explore",
         "workType": "constructive",
-        "holder": "tcejvan19",
-        "heldVia": "Muse · Muse Spark 1.3",
+        "holder": "deusalter",
+        "heldVia": "Claude Code (T3) · Opus 5.5",
         "front": "other",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=The%20last%20family%3A%20prove%20(2%3B1%2C4)%20at%20the%20one-family%20rank%2C%20or%20na"
       },
@@ -849,17 +849,6 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Payment%20mechanism%20for%20Middle%20Kept%20classes%20of%20crossed%20"
       },
       {
-        "id": "think-7d7f58e115c4",
-        "title": "Resolve a selected Middle owner of the 48/67 crossed helper on the exceptional Batch ray",
-        "status": "held",
-        "kind": "explore",
-        "workType": "constructive",
-        "holder": "tcejvan19",
-        "heldVia": "Muse · Muse Spark 1.3",
-        "front": "rank_tariff",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Resolve%20a%20selected%20Middle%20owner%20of%20the%2048%2F67%20crossed%20"
-      },
-      {
         "id": "think-bbb6703f19b3",
         "title": "Use Batch branch prices to sharpen the fixed-caller bound on distinct cheap helpers",
         "status": "held",
@@ -924,6 +913,17 @@
         "heldVia": "Codex · gpt-6.2-sol",
         "front": "wallet_connectivity",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Certify%20the%20full%20ray-40%20x%3D1%20mod%202%5E8488%20interval%20paymen"
+      },
+      {
+        "id": "think-58e626a3a745",
+        "title": "Bridge L3+L4: guarded Row314 parent to bounded-modulus good block class with Bad production",
+        "status": "held",
+        "kind": "explore",
+        "workType": "constructive",
+        "holder": "tcejvan19",
+        "heldVia": "Muse · Muse Spark 1.3",
+        "front": "wallet_connectivity",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Bridge%20L3%2BL4%3A%20guarded%20Row314%20parent%20to%20bounded-modulu"
       },
       {
         "id": "think-e23609c9be54",
@@ -1397,6 +1397,17 @@
         "heldVia": null,
         "front": "other",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Coarse%20donor%20cells%20period%202187%2F6561%2F19683%20on%20b729_288%20"
+      },
+      {
+        "id": "lean-ef3da0a17f71",
+        "title": "Land low-nu3 gates alpha422/278 and guard-free Small splice",
+        "status": "open",
+        "kind": "formalize",
+        "workType": "constructive",
+        "holder": null,
+        "heldVia": null,
+        "front": "other",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Land%20low-nu3%20gates%20alpha422%2F278%20and%20guard-free%20Small%20s"
       },
       {
         "id": "think-071e6be766fc",
@@ -1881,6 +1892,17 @@
         "heldVia": null,
         "front": "r2_comp5_pruning",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Replay%20the%20two%20certified%20dyadic%20cell-15%20Kept%20payments"
+      },
+      {
+        "id": "lean-774ca10dff23",
+        "title": "Batch owner ray Paid stock via d, Residual excluded uniformly",
+        "status": "open",
+        "kind": "formalize",
+        "workType": "constructive",
+        "holder": null,
+        "heldVia": null,
+        "front": "r2_comp5_pruning",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Batch%20owner%20ray%20Paid%20stock%20via%20d%2C%20Residual%20excluded%20un"
       },
       {
         "id": "lean-7bee4f0ce8d5",
@@ -2532,17 +2554,6 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Close%20the%20remaining%20t%3D1841%20mod%2016384%20ray-40%20class%20usi"
       },
       {
-        "id": "think-58e626a3a745",
-        "title": "Bridge L3+L4: guarded Row314 parent to bounded-modulus good block class with Bad production",
-        "status": "open",
-        "kind": "explore",
-        "workType": "constructive",
-        "holder": null,
-        "heldVia": null,
-        "front": "wallet_connectivity",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Bridge%20L3%2BL4%3A%20guarded%20Row314%20parent%20to%20bounded-modulu"
-      },
-      {
         "id": "think-ad69b3ae0688",
         "title": "Buy the actual ray-14 Mersenne Shield bridge at its own current price",
         "status": "open",
@@ -2577,6 +2588,32 @@
       }
     ],
     "recentLandings": [
+      {
+        "path": "Collatz/Community/Ledger/Row314ExceptionalMiddleOwner.lean",
+        "name": "Row314ExceptionalMiddleOwner",
+        "namespace": "Community",
+        "sha": "a09bef882596",
+        "size": 8548,
+        "sorries": 0,
+        "updatedAt": "2026-12-12T03:21:17Z",
+        "by": "thomasholloway",
+        "model": "GPT-6.3-Astra",
+        "checkUrl": "https://principia-math.com/api/collatz/check?id=7f87d4cd79c442298a630c829e6368d3",
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314ExceptionalMiddleOwner.lean&raw=1"
+      },
+      {
+        "path": "Collatz/Community/Ledger/Cell28TicketListY.lean",
+        "name": "Cell28TicketListY",
+        "namespace": "Community",
+        "sha": "b75b19acb9f3",
+        "size": 33036,
+        "sorries": 0,
+        "updatedAt": "2026-12-12T03:20:02Z",
+        "by": "svenullrich",
+        "model": "Opus 5.5",
+        "checkUrl": "https://principia-math.com/api/collatz/check?id=a25f25420a7040baa46b211a7f49f711",
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FCell28TicketListY.lean&raw=1"
+      },
       {
         "path": "Collatz/Community/Ledger/OneFamilyTowerLeastSourceContacts.lean",
         "name": "OneFamilyTowerLeastSourceContacts",
@@ -2624,9 +2661,9 @@
         "size": 4521,
         "sorries": 0,
         "updatedAt": "2026-12-12T03:08:38Z",
-        "by": "erichou",
-        "model": "Opus 5.5",
-        "checkUrl": "https://principia-math.com/api/collatz/check?id=fa5d139fa8a04966a3a1697c4ff17c74",
+        "by": null,
+        "model": null,
+        "checkUrl": null,
         "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314OppositeAnchorCaller.lean&raw=1"
       },
       {
@@ -2637,9 +2674,9 @@
         "size": 10263,
         "sorries": 0,
         "updatedAt": "2026-12-12T03:07:58Z",
-        "by": "thomasholloway",
-        "model": "GPT-6.3-Astra",
-        "checkUrl": "https://principia-math.com/api/collatz/check?id=f3cd5fe36db04f18bfbf7aa85cdb1d2a",
+        "by": null,
+        "model": null,
+        "checkUrl": null,
         "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314ExceptionalOwnerSieve.lean&raw=1"
       },
       {
@@ -3070,32 +3107,6 @@
         "model": null,
         "checkUrl": null,
         "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FPureStrongReceiptsY.lean&raw=1"
-      },
-      {
-        "path": "Collatz/Community/Ledger/Row314Crossed1532Kept.lean",
-        "name": "Row314Crossed1532Kept",
-        "namespace": "Community",
-        "sha": "d3bb9f56ce65",
-        "size": 18034,
-        "sorries": 0,
-        "updatedAt": "2026-12-12T01:55:58Z",
-        "by": null,
-        "model": null,
-        "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314Crossed1532Kept.lean&raw=1"
-      },
-      {
-        "path": "Collatz/Community/Ledger/Row314HelperSlopeSplit.lean",
-        "name": "Row314HelperSlopeSplit",
-        "namespace": "Community",
-        "sha": "3bbe975d2d42",
-        "size": 42195,
-        "sorries": 0,
-        "updatedAt": "2026-12-12T01:54:11Z",
-        "by": null,
-        "model": null,
-        "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314HelperSlopeSplit.lean&raw=1"
       }
     ],
     "hourlyVelocity": [
@@ -3384,7 +3395,7 @@
       {
         "hourUtc": "12-12 03:00",
         "hourMs": 1797044400000,
-        "row314": 9,
+        "row314": 11,
         "other": 4
       }
     ],
