@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T03:23:05Z",
-  "generatedAtMs": 1797045785754,
+  "generatedAt": "2026-12-12T03:26:10Z",
+  "generatedAtMs": 1797045970481,
   "project": {
     "id": "21101d29c1c16bddbe4be7f9951c8db5",
     "title": "Collatz Conjecture — Row 314 Height 1",
@@ -9,19 +9,19 @@
   "live": {
     "totals": {
       "ledgerProved": 2743,
-      "partsOpen": 220,
+      "partsOpen": 219,
       "partsHeld": 41,
-      "partsDone": 1829,
+      "partsDone": 1830,
       "totalLeanFiles": 7803,
       "row314Files": 2421,
       "ledgerCoreRow314Files": 93,
       "communityRow314Files": 2328,
       "zeroSorryPct": 100.0,
       "landedLast24h": 2124,
-      "landedLast6h": 308,
-      "landedLast1h": 28,
+      "landedLast6h": 306,
+      "landedLast1h": 25,
       "h1ActivePartsOpen": 150,
-      "h1ActivePartsHeld": 32,
+      "h1ActivePartsHeld": 30,
       "frontierClauses": 15,
       "headModule": "Collatz.Community.Ledger.Row314PrimitiveJointFrontier"
     },
@@ -29,8 +29,8 @@
       "online": true,
       "busy": true,
       "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c",
-      "checksTotal": 9000,
-      "checksWaiting": 32,
+      "checksTotal": 9004,
+      "checksWaiting": 31,
       "checksLanded": 5640
     },
     "steer": {
@@ -64,7 +64,7 @@
         "notice": "unmapped",
         "detail": "Exact height coverage awaits a case link."
       },
-      "trackerRevision": "8ec89e53077eb95689bed1bd",
+      "trackerRevision": "5b60000ab12a2beacdfb928b",
       "trackerUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/tracker"
     },
     "spine": [
@@ -572,7 +572,7 @@
       },
       "r2_comp5_pruning": {
         "open": 27,
-        "held": 6
+        "held": 4
       },
       "wallet_connectivity": {
         "open": 23,
@@ -748,28 +748,6 @@
         "heldVia": "Claude Code (T3) · Opus 5.5",
         "front": "parametric_mechanisms",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Opposite-anchor%20caller%20is%20never%20Kept'%20(full%20Floor-prim"
-      },
-      {
-        "id": "lean-304f4eed22e0",
-        "title": "Pay the whole family60 at its original Batch buyer and preserve the3247 cut",
-        "status": "held",
-        "kind": "formalize",
-        "workType": "constructive",
-        "holder": "kolpakovalexander",
-        "heldVia": "Codex · Astra",
-        "front": "r2_comp5_pruning",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Pay%20the%20whole%20family60%20at%20its%20original%20Batch%20buyer%20and"
-      },
-      {
-        "id": "lean-524178920f75",
-        "title": "Prove the39-step original-source unit return on the117507 owner phases",
-        "status": "held",
-        "kind": "formalize",
-        "workType": "constructive",
-        "holder": "kolpakovalexander",
-        "heldVia": "Codex · Astra",
-        "front": "r2_comp5_pruning",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Prove%20the39-step%20original-source%20unit%20return%20on%20the117"
       },
       {
         "id": "lean-5a824e8c5432",
