@@ -1159,5 +1159,48 @@
         "held": 0
       }
     }
+  },
+  {
+    "id": "2026-12-18T14-11-45Z",
+    "snapshotFile": "snapshots/2026-12-18T14-11-45Z.json",
+    "at": "2026-12-18T14:11:45Z",
+    "atMs": 1797603105775,
+    "row314Files": 6513,
+    "ledgerCoreRow314Files": 189,
+    "totalLeanFiles": 19266,
+    "ledgerProved": 2785,
+    "partsOpen": 1205,
+    "partsHeld": 31,
+    "partsDone": 6475,
+    "h1PartsOpen": 477,
+    "h1PartsHeld": 12,
+    "frontierClauses": 15,
+    "headModule": "Collatz.Ledger.Row314PartialRequests",
+    "frontCounts": {
+      "rank_tariff": {
+        "open": 78,
+        "held": 2
+      },
+      "parametric_mechanisms": {
+        "open": 59,
+        "held": 1
+      },
+      "other": {
+        "open": 252,
+        "held": 7
+      },
+      "r2_comp5_pruning": {
+        "open": 54,
+        "held": 1
+      },
+      "wallet_connectivity": {
+        "open": 33,
+        "held": 1
+      },
+      "mirror_rank": {
+        "open": 1,
+        "held": 0
+      }
+    }
   }
 ]
