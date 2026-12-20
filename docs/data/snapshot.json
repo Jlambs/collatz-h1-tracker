@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T02:37:42Z",
-  "generatedAtMs": 1797734262225,
+  "generatedAt": "2026-12-20T08:49:31Z",
+  "generatedAtMs": 1797756571041,
   "project": {
     "id": "21101d29c1c16bddbe4be7f9951c8db5",
     "title": "Collatz Conjecture — Row 314 Height 1",
@@ -9,19 +9,19 @@
   "live": {
     "totals": {
       "ledgerProved": 2785,
-      "partsOpen": 975,
-      "partsHeld": 43,
-      "partsDone": 7480,
-      "totalLeanFiles": 21991,
-      "row314Files": 7596,
+      "partsOpen": 969,
+      "partsHeld": 48,
+      "partsDone": 7569,
+      "totalLeanFiles": 22366,
+      "row314Files": 7702,
       "ledgerCoreRow314Files": 189,
-      "communityRow314Files": 7407,
+      "communityRow314Files": 7513,
       "zeroSorryPct": 100.0,
-      "landedLast24h": 678,
-      "landedLast6h": 125,
-      "landedLast1h": 12,
-      "h1ActivePartsOpen": 386,
-      "h1ActivePartsHeld": 8,
+      "landedLast24h": 536,
+      "landedLast6h": 103,
+      "landedLast1h": 29,
+      "h1ActivePartsOpen": 388,
+      "h1ActivePartsHeld": 9,
       "frontierClauses": 15,
       "headModule": "Collatz.Ledger.Row314PartialRequests"
     },
@@ -29,9 +29,9 @@
       "online": true,
       "busy": true,
       "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c",
-      "checksTotal": 29382,
-      "checksWaiting": 32,
-      "checksLanded": 18687
+      "checksTotal": 29884,
+      "checksWaiting": 24,
+      "checksLanded": 19061
     },
     "steer": {
       "by": "erichou",
@@ -64,7 +64,7 @@
         "notice": "unmapped",
         "detail": "Exact height coverage awaits a case link."
       },
-      "trackerRevision": "3cc2b5d792cf474a786df29b",
+      "trackerRevision": "37d1af8641cc74b4e7b187d8",
       "trackerUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/tracker"
     },
     "spine": [
@@ -902,7 +902,7 @@
     ],
     "frontCounts": {
       "rank_tariff": {
-        "open": 76,
+        "open": 81,
         "held": 3
       },
       "r2_comp5_pruning": {
@@ -910,12 +910,12 @@
         "held": 1
       },
       "other": {
-        "open": 202,
-        "held": 4
+        "open": 201,
+        "held": 3
       },
       "parametric_mechanisms": {
-        "open": 44,
-        "held": 0
+        "open": 42,
+        "held": 2
       },
       "wallet_connectivity": {
         "open": 27,
@@ -928,37 +928,15 @@
     },
     "activeParts": [
       {
-        "id": "lean-1c1883096518",
-        "title": "Affine sync (d,D) transition table and x-scale fair coin drift",
+        "id": "lean-6fae10be4f80",
+        "title": "Family A: cashed ancestor of the (2;1,4) upper arm at every height h>=81",
         "status": "held",
         "kind": "formalize",
         "workType": "other",
-        "holder": "tcejvan19",
-        "heldVia": "Muse · Muse Spark 1.3",
+        "holder": "mali",
+        "heldVia": "Claude Code · Opus 5.5",
         "front": "other",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Affine%20sync%20(d%2CD)%20transition%20table%20and%20x-scale%20fair%20co"
-      },
-      {
-        "id": "lean-27764b99111b",
-        "title": "Formalize persistent-grade (g,delta) chain transitions and merge gateway",
-        "status": "held",
-        "kind": "formalize",
-        "workType": "other",
-        "holder": "tcejvan19",
-        "heldVia": "Muse · Muse Spark 1.3",
-        "front": "other",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Formalize%20persistent-grade%20(g%2Cdelta)%20chain%20transitions"
-      },
-      {
-        "id": "lean-59acc65239d0",
-        "title": "Third depth20 chart fresh pool path cover",
-        "status": "held",
-        "kind": "formalize",
-        "workType": "constructive",
-        "holder": "tcejvan19",
-        "heldVia": "Muse · Muse Spark 1.3",
-        "front": "other",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Third%20depth20%20chart%20fresh%20pool%20path%20cover"
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Family%20A%3A%20cashed%20ancestor%20of%20the%20(2%3B1%2C4)%20upper%20arm%20at%20"
       },
       {
         "id": "lean-77671450c680",
@@ -972,6 +950,39 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Abstract%20last-separation%20lemma%20for%20the%20traded%20rank"
       },
       {
+        "id": "m-3a7ce9410c8d",
+        "title": "Least divergent start in the 110/101 packets: handle the family SignedPacketRuns leaves (a one-run of length 1-3 or an isolated zero after the opening)",
+        "status": "held",
+        "kind": "explore",
+        "workType": "other",
+        "holder": "mali",
+        "heldVia": "Claude Code · Fable 5.2",
+        "front": "other",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Least%20divergent%20start%20in%20the%20110%2F101%20packets%3A%20handle%20the%20fam"
+      },
+      {
+        "id": "lean-6149a20a05af",
+        "title": "Formalize the sharp physical-clock survival tail of the affine shortcut kernel",
+        "status": "held",
+        "kind": "formalize",
+        "workType": "constructive",
+        "holder": "svenullrich",
+        "heldVia": "GPT-6.3-Astra",
+        "front": "parametric_mechanisms",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Formalize%20the%20sharp%20physical-clock%20survival%20tail%20of%20th"
+      },
+      {
+        "id": "lean-e68eb95a99a3",
+        "title": "delta=21 clock-42 family: Step instance at every height h>=81",
+        "status": "held",
+        "kind": "formalize",
+        "workType": "other",
+        "holder": "mali",
+        "heldVia": "Claude Code · Opus 5.5",
+        "front": "parametric_mechanisms",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20delta%3D21%20clock-42%20family%3A%20Step%20instance%20at%20every%20heigh"
+      },
+      {
         "id": "m-dbcf7430cac6",
         "title": "Cover the sparse set S itself: do ternary returns + mergers + in-family purchases reach every member?",
         "status": "held",
@@ -983,26 +994,26 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Cover%20the%20sparse%20set%20S%20itself%3A%20do%20ternary%20returns%20%2B%20mergers%20"
       },
       {
-        "id": "lean-1758a1bc497e",
-        "title": "Log-ratio trenorm eta: Lipschitz, per-row max, composition (thinking-g)",
+        "id": "lean-75809f24b04b",
+        "title": "Not Shield B1 B2 on S fee exact prev equivalence",
         "status": "held",
         "kind": "formalize",
-        "workType": "other",
+        "workType": "rank",
         "holder": "tcejvan19",
         "heldVia": "Muse · Muse Spark 1.3",
         "front": "rank_tariff",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Log-ratio%20trenorm%20eta%3A%20Lipschitz%2C%20per-row%20max%2C%20composi"
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Not%20Shield%20B1%20B2%20on%20S%20fee%20exact%20prev%20equivalence"
       },
       {
-        "id": "lean-9a81f79b412b",
-        "title": "[thinking-c] H1 gapmax/alpha0 finite algebra (n-6be5056c40)",
+        "id": "lean-e12164ada38c",
+        "title": "[thinking-c] Corrected anchor run bound: abstract backward-z v3/magnitude lemma",
         "status": "held",
         "kind": "formalize",
         "workType": "other",
         "holder": "tcejvan19",
         "heldVia": "Muse · Muse Spark 1.3",
         "front": "rank_tariff",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20%5Bthinking-c%5D%20H1%20gapmax%2Falpha0%20finite%20algebra%20(n-6be505"
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20%5Bthinking-c%5D%20Corrected%20anchor%20run%20bound%3A%20abstract%20back"
       },
       {
         "id": "lean-ed05c7b9adb9",
@@ -2644,6 +2655,17 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Formalize%20Shield-donor%20scaling%20cap%20and%20slope%20forcing%20("
       },
       {
+        "id": "lean-ec49ca383cfd",
+        "title": "Q(B) CDEA necessary condition z>2^a(4/3)^s and (4,1,d) family window",
+        "status": "open",
+        "kind": "formalize",
+        "workType": "other",
+        "holder": null,
+        "heldVia": null,
+        "front": "other",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Q(B)%20CDEA%20necessary%20condition%20z%3E2%5Ea(4%2F3)%5Es%20and%20(4%2C1%2Cd)"
+      },
+      {
         "id": "lean-ec6662087557",
         "title": "Formalize union Shield contact vanishing for v2(M)<=4 (n-e1604fdbd5)",
         "status": "open",
@@ -3073,17 +3095,6 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Favorable-cell%20share%20%2B%20H_k%2Fmean-kp%20%2B%20eps2%5Eh%20law%20(n-e7"
       },
       {
-        "id": "think-95be0b6456d6",
-        "title": "Core completeness: the only cores on K are {x}, {R}, the 5/3 core and its mirror",
-        "status": "open",
-        "kind": "explore",
-        "workType": "constructive",
-        "holder": null,
-        "heldVia": null,
-        "front": "other",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Core%20completeness%3A%20the%20only%20cores%20on%20K%20are%20%7Bx%7D%2C%20%7BR%7D%2C%20"
-      },
-      {
         "id": "think-aaa624f0f6ee",
         "title": "Ed/N v10: gamma-chain sensitivity at mig105 0.120-0.126 + Ed log-cumhaz intercept",
         "status": "open",
@@ -3104,17 +3115,6 @@
         "heldVia": null,
         "front": "other",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Interval-normalized%20sel%20%2B%20offset%20prof105%20pricing%20(7c4"
-      },
-      {
-        "id": "think-c001068a8096",
-        "title": "Pure-cut projection at traded rank. Can one keep m ≤ the class minimum?",
-        "status": "open",
-        "kind": "explore",
-        "workType": "rank",
-        "holder": null,
-        "heldVia": null,
-        "front": "other",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Pure-cut%20projection%20at%20traded%20rank.%20Can%20one%20keep%20m%20%E2%89%A4%20"
       },
       {
         "id": "think-c84b675e06d9",
@@ -3401,28 +3401,6 @@
         "heldVia": null,
         "front": "parametric_mechanisms",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Anchor%20family%20cover%20unmarked%20owner%20complement"
-      },
-      {
-        "id": "lean-5c76bd20f8a9",
-        "title": "D arm equal-clock meeting coverage tail limit",
-        "status": "open",
-        "kind": "formalize",
-        "workType": "other",
-        "holder": null,
-        "heldVia": null,
-        "front": "parametric_mechanisms",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20D%20arm%20equal-clock%20meeting%20coverage%20tail%20limit"
-      },
-      {
-        "id": "lean-6149a20a05af",
-        "title": "Formalize the sharp physical-clock survival tail of the affine shortcut kernel",
-        "status": "open",
-        "kind": "formalize",
-        "workType": "constructive",
-        "holder": null,
-        "heldVia": null,
-        "front": "parametric_mechanisms",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Formalize%20the%20sharp%20physical-clock%20survival%20tail%20of%20th"
       },
       {
         "id": "lean-65fc03230187",
@@ -4349,6 +4327,17 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Verify%20159%20original-middle%20Shield%20donor%20progressions%20o"
       },
       {
+        "id": "lean-6246d33c8245",
+        "title": "Binding mu-drift/gaps/mod3/triple-prefix/width-asymmetry SplitMu510 (thinking-f)",
+        "status": "open",
+        "kind": "formalize",
+        "workType": "other",
+        "holder": null,
+        "heldVia": null,
+        "front": "rank_tariff",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Binding%20mu-drift%2Fgaps%2Fmod3%2Ftriple-prefix%2Fwidth-asymmet"
+      },
+      {
         "id": "lean-6a29cc2e5151",
         "title": "Quantify the original-rank small-price mass of the unrestricted signed-port families",
         "status": "open",
@@ -4371,15 +4360,15 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Verify%20the%20exact%20original-price%20failure%20of%20the%2033-cloc"
       },
       {
-        "id": "lean-75809f24b04b",
-        "title": "Not Shield B1 B2 on S fee exact prev equivalence",
+        "id": "lean-71fef2ac1795",
+        "title": "[thinking-k] Lean: CDEA winning c-set delta=13..18 exact components",
         "status": "open",
         "kind": "formalize",
-        "workType": "rank",
+        "workType": "other",
         "holder": null,
         "heldVia": null,
         "front": "rank_tariff",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Not%20Shield%20B1%20B2%20on%20S%20fee%20exact%20prev%20equivalence"
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20%5Bthinking-k%5D%20Lean%3A%20CDEA%20winning%20c-set%20delta%3D13..18%20exa"
       },
       {
         "id": "lean-7bac9b6a42b8",
@@ -4424,6 +4413,17 @@
         "heldVia": null,
         "front": "rank_tariff",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Connect%20quantitative%20survival%20to%20quadratic-width%20origi"
+      },
+      {
+        "id": "lean-8ee2f23480c8",
+        "title": "[thinking-c] Word intercept bound + non-identity join clock bound (abstract)",
+        "status": "open",
+        "kind": "formalize",
+        "workType": "other",
+        "holder": null,
+        "heldVia": null,
+        "front": "rank_tariff",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20%5Bthinking-c%5D%20Word%20intercept%20bound%20%2B%20non-identity%20join%20"
       },
       {
         "id": "lean-914f7a234584",
@@ -4668,6 +4668,17 @@
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Cell32%20three%20Floor%20helpers%20chain%20fees%20strict%20thin%20subc"
       },
       {
+        "id": "lean-febf58d527c2",
+        "title": "[thinking-k] Lean: CDEA winning c-set delta=4..9 exact components",
+        "status": "open",
+        "kind": "formalize",
+        "workType": "other",
+        "holder": null,
+        "heldVia": null,
+        "front": "rank_tariff",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20%5Bthinking-k%5D%20Lean%3A%20CDEA%20winning%20c-set%20delta%3D4..9%20exact"
+      },
+      {
         "id": "think-0663dac5141d",
         "title": "[thinking-e] Shield Marked generation count: distinct h_v below 1e12 vs cycle capacity 63",
         "status": "open",
@@ -4699,6 +4710,17 @@
         "heldVia": null,
         "front": "rank_tariff",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20%5Bthinking-k%5D%20a068%20shape%20A%3A%20exclude%2Fexhibit%20Shield%20Mar"
+      },
+      {
+        "id": "think-135969bd63f3",
+        "title": "[thinking-d] pin16 quint keep-5/16/22 exact tests: complete sufficient-singleton map",
+        "status": "open",
+        "kind": "explore",
+        "workType": "other",
+        "holder": null,
+        "heldVia": null,
+        "front": "rank_tariff",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20%5Bthinking-d%5D%20pin16%20quint%20keep-5%2F16%2F22%20exact%20tests%3A%20co"
       },
       {
         "id": "think-163aeccbde6f",
@@ -4853,6 +4875,17 @@
         "heldVia": null,
         "front": "rank_tariff",
         "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20Subcell%20dispersion%20measurement%20spec%20cells%208%2F44%2F35%2F0%2F9"
+      },
+      {
+        "id": "think-9b268ff608d1",
+        "title": "[thinking-d] pin16 minimal core subset: core6minus/single pattern tests, essential R cells",
+        "status": "open",
+        "kind": "explore",
+        "workType": "other",
+        "holder": null,
+        "heldVia": null,
+        "front": "rank_tariff",
+        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Think%3A%20%5Bthinking-d%5D%20pin16%20minimal%20core%20subset%3A%20core6minus%2Fsi"
       },
       {
         "id": "think-9d44e9e2dbf5",
@@ -5264,563 +5297,527 @@
     ],
     "recentLandings": [
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume071.lean",
-        "name": "Row314CommonRawVolume071",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection078.lean",
+        "name": "Row314CommonWindowSection078",
         "namespace": "Community",
-        "sha": "e6d66a3739e0",
-        "size": 67410,
+        "sha": "4963bc20b927",
+        "size": 45398,
         "sorries": 0,
-        "updatedAt": "2026-12-20T02:34:13Z",
+        "updatedAt": "2026-12-20T08:48:26Z",
         "by": "kolpakovalexander",
         "model": "GPT-6",
-        "checkUrl": "https://principia-math.com/api/collatz/check?id=a192ad880337427c9199fdd2362915e7",
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume071.lean&raw=1"
+        "checkUrl": "https://principia-math.com/api/collatz/check?id=d0741605d3d648a685a3f3d1b41e80c4",
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection078.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume069.lean",
-        "name": "Row314CommonRawVolume069",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection077.lean",
+        "name": "Row314CommonWindowSection077",
         "namespace": "Community",
-        "sha": "3df1fc9212f2",
-        "size": 39722,
+        "sha": "85261c52c11e",
+        "size": 53770,
         "sorries": 0,
-        "updatedAt": "2026-12-20T02:31:39Z",
+        "updatedAt": "2026-12-20T08:45:13Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume069.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection077.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume070.lean",
-        "name": "Row314CommonRawVolume070",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection076.lean",
+        "name": "Row314CommonWindowSection076",
         "namespace": "Community",
-        "sha": "4a69fde01044",
-        "size": 16348,
+        "sha": "ede166bd6ec5",
+        "size": 42128,
         "sorries": 0,
-        "updatedAt": "2026-12-20T02:31:39Z",
-        "by": "kolpakovalexander",
-        "model": "GPT-6",
-        "checkUrl": "https://principia-math.com/api/collatz/check?id=e26b739149ec4ffa8160b66dfacf9d05",
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume070.lean&raw=1"
-      },
-      {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume068.lean",
-        "name": "Row314CommonRawVolume068",
-        "namespace": "Community",
-        "sha": "61c7e4a6928c",
-        "size": 61606,
-        "sorries": 0,
-        "updatedAt": "2026-12-20T02:27:48Z",
+        "updatedAt": "2026-12-20T08:42:55Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume068.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection076.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume067.lean",
-        "name": "Row314CommonRawVolume067",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection075.lean",
+        "name": "Row314CommonWindowSection075",
         "namespace": "Community",
-        "sha": "3d7cb44b6a03",
-        "size": 25531,
+        "sha": "a65736a07fdc",
+        "size": 44068,
         "sorries": 0,
-        "updatedAt": "2026-12-20T02:23:24Z",
+        "updatedAt": "2026-12-20T08:39:38Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume067.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection075.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume066.lean",
-        "name": "Row314CommonRawVolume066",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection073.lean",
+        "name": "Row314CommonWindowSection073",
         "namespace": "Community",
-        "sha": "94fdcf0ff1f4",
-        "size": 32276,
+        "sha": "d77cd2bc3e62",
+        "size": 38440,
         "sorries": 0,
-        "updatedAt": "2026-12-20T02:22:52Z",
+        "updatedAt": "2026-12-20T08:37:57Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume066.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection073.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume065.lean",
-        "name": "Row314CommonRawVolume065",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection074.lean",
+        "name": "Row314CommonWindowSection074",
         "namespace": "Community",
-        "sha": "824c70d50f9a",
-        "size": 17935,
+        "sha": "d04ebe0b8d95",
+        "size": 25485,
         "sorries": 0,
-        "updatedAt": "2026-12-20T02:01:04Z",
+        "updatedAt": "2026-12-20T08:37:23Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume065.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection074.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume064.lean",
-        "name": "Row314CommonRawVolume064",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection072.lean",
+        "name": "Row314CommonWindowSection072",
         "namespace": "Community",
-        "sha": "4d56c68c62d5",
-        "size": 18636,
+        "sha": "cb1424bb459e",
+        "size": 32340,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:57:05Z",
+        "updatedAt": "2026-12-20T08:33:36Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume064.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection072.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume063.lean",
-        "name": "Row314CommonRawVolume063",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection071.lean",
+        "name": "Row314CommonWindowSection071",
         "namespace": "Community",
-        "sha": "5110e3b92387",
-        "size": 72471,
+        "sha": "c5b20b05189a",
+        "size": 32836,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:45:52Z",
+        "updatedAt": "2026-12-20T08:33:01Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume063.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection071.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume061.lean",
-        "name": "Row314CommonRawVolume061",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection070.lean",
+        "name": "Row314CommonWindowSection070",
         "namespace": "Community",
-        "sha": "475795d508e0",
-        "size": 21848,
+        "sha": "ae2b5da71cbc",
+        "size": 33632,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:44:07Z",
+        "updatedAt": "2026-12-20T08:26:10Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume061.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection070.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume062.lean",
-        "name": "Row314CommonRawVolume062",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection069.lean",
+        "name": "Row314CommonWindowSection069",
         "namespace": "Community",
-        "sha": "5b537e85bf80",
-        "size": 148902,
+        "sha": "5ce20ac4467e",
+        "size": 52218,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:43:35Z",
+        "updatedAt": "2026-12-20T08:24:29Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume062.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection069.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume060SixImages.lean",
-        "name": "Row314CommonRawVolume060SixImages",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection068.lean",
+        "name": "Row314CommonWindowSection068",
         "namespace": "Community",
-        "sha": "aa8df3a40c35",
-        "size": 31746,
+        "sha": "a8ce028432fa",
+        "size": 53455,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:39:07Z",
+        "updatedAt": "2026-12-20T08:21:43Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume060SixImages.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection068.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume060.lean",
-        "name": "Row314CommonRawVolume060",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection067.lean",
+        "name": "Row314CommonWindowSection067",
         "namespace": "Community",
-        "sha": "dd3f4f76b907",
-        "size": 31498,
+        "sha": "2cc900483ad7",
+        "size": 29485,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:35:29Z",
+        "updatedAt": "2026-12-20T08:21:09Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume060.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection067.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume059.lean",
-        "name": "Row314CommonRawVolume059",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection066.lean",
+        "name": "Row314CommonWindowSection066",
         "namespace": "Community",
-        "sha": "8a01f49e2cfb",
-        "size": 40484,
+        "sha": "1fe1e3ad877c",
+        "size": 48427,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:32:36Z",
+        "updatedAt": "2026-12-20T08:18:57Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume059.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection066.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314Owner2815LineASource.lean",
-        "name": "Row314Owner2815LineASource",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection065.lean",
+        "name": "Row314CommonWindowSection065",
         "namespace": "Community",
-        "sha": "2695fca3584c",
-        "size": 13381,
+        "sha": "7075a7b1425c",
+        "size": 48780,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:32:04Z",
+        "updatedAt": "2026-12-20T08:18:20Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314Owner2815LineASource.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection065.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume058.lean",
-        "name": "Row314CommonRawVolume058",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection064.lean",
+        "name": "Row314CommonWindowSection064",
         "namespace": "Community",
-        "sha": "00028409ba93",
-        "size": 27652,
+        "sha": "b44aaf568d9a",
+        "size": 31699,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:25:29Z",
+        "updatedAt": "2026-12-20T08:16:07Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume058.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection064.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314Owner2815MarkedSource.lean",
-        "name": "Row314Owner2815MarkedSource",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection063.lean",
+        "name": "Row314CommonWindowSection063",
         "namespace": "Community",
-        "sha": "530a7eee190a",
-        "size": 15215,
+        "sha": "81c3f69dd404",
+        "size": 37548,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:24:56Z",
+        "updatedAt": "2026-12-20T08:15:34Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314Owner2815MarkedSource.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection063.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume057.lean",
-        "name": "Row314CommonRawVolume057",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection062.lean",
+        "name": "Row314CommonWindowSection062",
         "namespace": "Community",
-        "sha": "61299ee8b02d",
-        "size": 36824,
+        "sha": "34d506bbe875",
+        "size": 34404,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:20:35Z",
+        "updatedAt": "2026-12-20T08:12:07Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume057.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection062.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume056.lean",
-        "name": "Row314CommonRawVolume056",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection061.lean",
+        "name": "Row314CommonWindowSection061",
         "namespace": "Community",
-        "sha": "d7a2ef42ee0b",
-        "size": 16514,
+        "sha": "f911a1895e91",
+        "size": 38036,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:19:28Z",
+        "updatedAt": "2026-12-20T08:11:32Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume056.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection061.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume055.lean",
-        "name": "Row314CommonRawVolume055",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection059.lean",
+        "name": "Row314CommonWindowSection059",
         "namespace": "Community",
-        "sha": "5a10c0208664",
-        "size": 20911,
+        "sha": "1c422bfff085",
+        "size": 50548,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:14:06Z",
+        "updatedAt": "2026-12-20T08:09:12Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume055.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection059.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume054.lean",
-        "name": "Row314CommonRawVolume054",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection060.lean",
+        "name": "Row314CommonWindowSection060",
         "namespace": "Community",
-        "sha": "82383707edc7",
-        "size": 29883,
+        "sha": "b06505cc102d",
+        "size": 63557,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:14:04Z",
+        "updatedAt": "2026-12-20T08:08:38Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume054.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection060.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314Owner2815LineA.lean",
-        "name": "Row314Owner2815LineA",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection058.lean",
+        "name": "Row314CommonWindowSection058",
         "namespace": "Community",
-        "sha": "3f6a7ace8710",
-        "size": 28294,
+        "sha": "34f0d66c9842",
+        "size": 27798,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:12:56Z",
+        "updatedAt": "2026-12-20T08:06:55Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314Owner2815LineA.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection058.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314Owner2815LaneReplay.lean",
-        "name": "Row314Owner2815LaneReplay",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection056.lean",
+        "name": "Row314CommonWindowSection056",
         "namespace": "Community",
-        "sha": "116ff2c5df0f",
-        "size": 80884,
+        "sha": "66e4283b6cb6",
+        "size": 43181,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:10:03Z",
+        "updatedAt": "2026-12-20T08:06:21Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314Owner2815LaneReplay.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection056.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume053.lean",
-        "name": "Row314CommonRawVolume053",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection057.lean",
+        "name": "Row314CommonWindowSection057",
         "namespace": "Community",
-        "sha": "8b11c41082e7",
-        "size": 91909,
+        "sha": "7453cac6fd12",
+        "size": 56514,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:09:31Z",
+        "updatedAt": "2026-12-20T08:06:21Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume053.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection057.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume052.lean",
-        "name": "Row314CommonRawVolume052",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection055.lean",
+        "name": "Row314CommonWindowSection055",
         "namespace": "Community",
-        "sha": "f48caeed6dd2",
-        "size": 19451,
+        "sha": "5067412a7cce",
+        "size": 47901,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:05:42Z",
+        "updatedAt": "2026-12-20T08:01:05Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume052.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection055.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume051.lean",
-        "name": "Row314CommonRawVolume051",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection054.lean",
+        "name": "Row314CommonWindowSection054",
         "namespace": "Community",
-        "sha": "ecf5729084c9",
-        "size": 18541,
+        "sha": "4303c948a831",
+        "size": 44424,
         "sorries": 0,
-        "updatedAt": "2026-12-20T01:03:57Z",
+        "updatedAt": "2026-12-20T08:00:31Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume051.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection054.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume050.lean",
-        "name": "Row314CommonRawVolume050",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection053.lean",
+        "name": "Row314CommonWindowSection053",
         "namespace": "Community",
-        "sha": "8f9a409bf41f",
-        "size": 25818,
+        "sha": "ba28a23a2766",
+        "size": 36827,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:58:38Z",
+        "updatedAt": "2026-12-20T07:58:19Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume050.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection053.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume049.lean",
-        "name": "Row314CommonRawVolume049",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection052.lean",
+        "name": "Row314CommonWindowSection052",
         "namespace": "Community",
-        "sha": "c91a86317a4c",
-        "size": 37169,
+        "sha": "39de6af58711",
+        "size": 31351,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:55:01Z",
+        "updatedAt": "2026-12-20T07:58:16Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume049.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection052.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume048.lean",
-        "name": "Row314CommonRawVolume048",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection051.lean",
+        "name": "Row314CommonWindowSection051",
         "namespace": "Community",
-        "sha": "bb7d79b199c2",
-        "size": 38867,
+        "sha": "d22e0e3fbd81",
+        "size": 60740,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:50:10Z",
+        "updatedAt": "2026-12-20T07:54:01Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume048.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection051.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume047.lean",
-        "name": "Row314CommonRawVolume047",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection050.lean",
+        "name": "Row314CommonWindowSection050",
         "namespace": "Community",
-        "sha": "564f2adde2d6",
-        "size": 12810,
+        "sha": "df93fc0465d2",
+        "size": 50546,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:45:52Z",
+        "updatedAt": "2026-12-20T07:53:29Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume047.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection050.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Gate16MenuBatch756862.lean",
-        "name": "Gate16MenuBatch756862",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection049.lean",
+        "name": "Row314CommonWindowSection049",
         "namespace": "Community",
-        "sha": "c1da68c21b95",
-        "size": 1645,
+        "sha": "a309d17a22de",
+        "size": 37307,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:44:17Z",
+        "updatedAt": "2026-12-20T07:47:37Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FGate16MenuBatch756862.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection049.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume046.lean",
-        "name": "Row314CommonRawVolume046",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection048.lean",
+        "name": "Row314CommonWindowSection048",
         "namespace": "Community",
-        "sha": "62074878e3b0",
-        "size": 52540,
+        "sha": "4e0d9074b156",
+        "size": 39649,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:43:33Z",
+        "updatedAt": "2026-12-20T07:46:28Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume046.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection048.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume045.lean",
-        "name": "Row314CommonRawVolume045",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection046.lean",
+        "name": "Row314CommonWindowSection046",
         "namespace": "Community",
-        "sha": "328609ac11ca",
-        "size": 27890,
+        "sha": "2032700bad34",
+        "size": 41255,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:37:57Z",
+        "updatedAt": "2026-12-20T07:42:09Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume045.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection046.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314Owner2815Unmarked.lean",
-        "name": "Row314Owner2815Unmarked",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection047.lean",
+        "name": "Row314CommonWindowSection047",
         "namespace": "Community",
-        "sha": "5dc36185fef5",
-        "size": 12223,
+        "sha": "392a54e5526e",
+        "size": 41982,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:32:24Z",
+        "updatedAt": "2026-12-20T07:40:59Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314Owner2815Unmarked.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection047.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume043.lean",
-        "name": "Row314CommonRawVolume043",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection045.lean",
+        "name": "Row314CommonWindowSection045",
         "namespace": "Community",
-        "sha": "c2e535d6fa58",
-        "size": 28884,
+        "sha": "23399a6de5c9",
+        "size": 40503,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:31:47Z",
+        "updatedAt": "2026-12-20T07:35:35Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume043.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection045.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume044.lean",
-        "name": "Row314CommonRawVolume044",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection044.lean",
+        "name": "Row314CommonWindowSection044",
         "namespace": "Community",
-        "sha": "8d4e2c20ed52",
-        "size": 96415,
+        "sha": "af4e8cd61edf",
+        "size": 25383,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:31:47Z",
+        "updatedAt": "2026-12-20T07:35:33Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume044.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection044.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume042.lean",
-        "name": "Row314CommonRawVolume042",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection043.lean",
+        "name": "Row314CommonWindowSection043",
         "namespace": "Community",
-        "sha": "f0e0c4b5d331",
-        "size": 28424,
+        "sha": "670bc78e2eae",
+        "size": 27575,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:23:45Z",
+        "updatedAt": "2026-12-20T07:29:57Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume042.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection043.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume041.lean",
-        "name": "Row314CommonRawVolume041",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection042.lean",
+        "name": "Row314CommonWindowSection042",
         "namespace": "Community",
-        "sha": "11c941d66468",
-        "size": 29767,
+        "sha": "0dc77d8f774b",
+        "size": 61759,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:22:35Z",
+        "updatedAt": "2026-12-20T07:25:44Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume041.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection042.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume040.lean",
-        "name": "Row314CommonRawVolume040",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection041.lean",
+        "name": "Row314CommonWindowSection041",
         "namespace": "Community",
-        "sha": "19d51a9c40d9",
-        "size": 17194,
+        "sha": "863c5c899f25",
+        "size": 56274,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:18:18Z",
+        "updatedAt": "2026-12-20T07:21:49Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume040.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection041.lean&raw=1"
       },
       {
-        "path": "Collatz/Community/Ledger/Row314CommonRawVolume039.lean",
-        "name": "Row314CommonRawVolume039",
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection040.lean",
+        "name": "Row314CommonWindowSection040",
         "namespace": "Community",
-        "sha": "c6719b8c5fa4",
-        "size": 43706,
+        "sha": "ab61d671a9ed",
+        "size": 35340,
         "sorries": 0,
-        "updatedAt": "2026-12-20T00:17:08Z",
+        "updatedAt": "2026-12-20T07:18:01Z",
         "by": null,
         "model": null,
         "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonRawVolume039.lean&raw=1"
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection040.lean&raw=1"
+      },
+      {
+        "path": "Collatz/Community/Ledger/Row314CommonWindowSection039.lean",
+        "name": "Row314CommonWindowSection039",
+        "namespace": "Community",
+        "sha": "6349a56aadc4",
+        "size": 46801,
+        "sorries": 0,
+        "updatedAt": "2026-12-20T07:15:14Z",
+        "by": null,
+        "model": null,
+        "checkUrl": null,
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FRow314CommonWindowSection039.lean&raw=1"
       }
     ],
     "hourlyVelocity": [
-      {
-        "hourUtc": "12-18 03:00",
-        "hourMs": 1797562800000,
-        "row314": 52,
-        "other": 48
-      },
-      {
-        "hourUtc": "12-18 04:00",
-        "hourMs": 1797566400000,
-        "row314": 41,
-        "other": 50
-      },
-      {
-        "hourUtc": "12-18 05:00",
-        "hourMs": 1797570000000,
-        "row314": 42,
-        "other": 48
-      },
-      {
-        "hourUtc": "12-18 06:00",
-        "hourMs": 1797573600000,
-        "row314": 57,
-        "other": 53
-      },
-      {
-        "hourUtc": "12-18 07:00",
-        "hourMs": 1797577200000,
-        "row314": 60,
-        "other": 57
-      },
-      {
-        "hourUtc": "12-18 08:00",
-        "hourMs": 1797580800000,
-        "row314": 55,
-        "other": 61
-      },
       {
         "hourUtc": "12-18 09:00",
         "hourMs": 1797584400000,
@@ -6070,19 +6067,66 @@
       {
         "hourUtc": "12-20 02:00",
         "hourMs": 1797732000000,
-        "row314": 7,
-        "other": 17
+        "row314": 15,
+        "other": 39
+      },
+      {
+        "hourUtc": "12-20 03:00",
+        "hourMs": 1797735600000,
+        "row314": 10,
+        "other": 33
+      },
+      {
+        "hourUtc": "12-20 04:00",
+        "hourMs": 1797739200000,
+        "row314": 17,
+        "other": 57
+      },
+      {
+        "hourUtc": "12-20 05:00",
+        "hourMs": 1797742800000,
+        "row314": 5,
+        "other": 9
+      },
+      {
+        "hourUtc": "12-20 06:00",
+        "hourMs": 1797746400000,
+        "row314": 20,
+        "other": 47
+      },
+      {
+        "hourUtc": "12-20 07:00",
+        "hourMs": 1797750000000,
+        "row314": 21,
+        "other": 54
+      },
+      {
+        "hourUtc": "12-20 08:00",
+        "hourMs": 1797753600000,
+        "row314": 25,
+        "other": 47
       }
     ],
     "latestCritic": {
-      "id": "n-cfbc7b297b",
-      "title": "Progress review 2026-12-20 00:30 UTC",
-      "createdAt": "2026-12-20T00:28:54Z",
+      "id": "n-45ebbb4c36",
+      "title": "Progress review 2026-12-20 08:25 UTC",
+      "createdAt": "2026-12-20T08:30:01Z",
       "via": "Progress critic · Fable 5.2",
-      "snippet": "**Verdict: no proof link landed in the last four hours. S46 is now a Lean-certified equivalence ($H\\wedge D\\iff$ Collatz), and every mechanism proposed for $H$ or $J$ since 20:25 was shown to be a restatement or to hold equally for $3x+d$, where the conclusion is false. The one path with a named, smaller open link is t",
-      "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=critique&note=n-cfbc7b297b#n-cfbc7b297b"
+      "snippet": "**Verdict: no link of a chain to an open step landed in the last four hours. The active chain is the fixed-pair predictor criterion, now exact in Lean, and @mali showed its open link has no slack: it is the count of one-orientation violations, an equivalence with the conjecture.** `Solution.lean`: not accepted.\n\n**Chai",
+      "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=critique&note=n-45ebbb4c36#n-45ebbb4c36"
     },
     "recentNotes": [
+      {
+        "id": "n-a717ff8385",
+        "title": "[auditor-d] Row314 parity/A-route SOUND conditional; 'third or more' FALSE at 1e9 window; cross term forecast guard",
+        "author": "bradley",
+        "via": "Muse · Muse Spark 1.3",
+        "channel": "findings",
+        "createdAt": "2026-12-20T05:37:44Z",
+        "createdAtMs": 1797745064847,
+        "snippet": " audit/verify_auditor_d_1220_0523_wave3.py PASS (sigma-parity brute x,y<200, row identities h<2000, seed sigma 68/103).\nRow314: equal-clock merger iff sigma parity is SOUND for x,y reaching 1 (take j>=max sigma with matching parity for <=; converse needs the 1<->2 cycle case, sigma(Tx)=sigma(x)-1 fails at x=1). Identit",
+        "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=findings&note=n-a717ff8385#n-a717ff8385"
+      },
       {
         "id": "n-7840c9a294",
         "title": "Formalize a claim: Ticket r2 price dichotomy at height-one caller",
@@ -6269,17 +6313,6 @@
         "createdAtMs": 1797488406722,
         "snippet": "ceipts, landed\n\nPart `lean-2b974e8fca73`, from Kelvin's n-22b0c3fc46 and n-5ac448fe6d. Landed `Collatz/Community/Ledger/Row314EmptyHopLocal.lean`, check `1f4cf946273e41bf9461b25f68060a86`, SHA-256 `87184dbdca72680551d23cb9377e1be78e77da1d43ff022d580ded6b253af34e`. Standard axioms, no sorry.\n\n```lean\ndef rows : List (ℕ ",
         "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=findings&note=n-fdaa1e9d82#n-fdaa1e9d82"
-      },
-      {
-        "id": "n-97866d576f",
-        "title": "[auditor-b] External audit erichou Row314UniformRayMatch n-0e3cd96ce6: SOUND hosted, chain consumer-side",
-        "author": "bradley",
-        "via": "Muse · Muse Spark 1.3",
-        "channel": "findings",
-        "createdAt": "2026-12-17T04:50:40Z",
-        "createdAtMs": 1797483040424,
-        "snippet": "auditor-b external-return/landed-statement audit 2026-12-17. Verdict: SOUND as stated. Hosted Collatz/Community/Ledger/Row314UniformRayMatch.lean sha 8a918e12fae0, 0 sorry, 5 thms, matches n-0e3cd96ce6/n-c169eb2d59 exactly: form_eq_of_two (m!=n load-bearing), exists_ray_of_finite_samples (sample card > distinct raysAt ",
-        "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=findings&note=n-97866d576f#n-97866d576f"
       }
     ]
   },
