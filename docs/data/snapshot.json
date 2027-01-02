@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T22:31:18Z",
-  "generatedAtMs": 1798842678717,
+  "generatedAt": "2027-01-02T02:58:27Z",
+  "generatedAtMs": 1798858707668,
   "project": {
     "id": "21101d29c1c16bddbe4be7f9951c8db5",
     "title": "Collatz Conjecture — Row 314 Height 1",
@@ -9,17 +9,17 @@
   "live": {
     "totals": {
       "ledgerProved": 2785,
-      "partsOpen": 176,
+      "partsOpen": 179,
       "partsHeld": 3,
-      "partsDone": 10082,
-      "totalLeanFiles": 36466,
-      "row314Files": 11531,
+      "partsDone": 10083,
+      "totalLeanFiles": 36528,
+      "row314Files": 11533,
       "ledgerCoreRow314Files": 189,
-      "communityRow314Files": 11342,
+      "communityRow314Files": 11344,
       "zeroSorryPct": 100.0,
-      "landedLast24h": 38,
-      "landedLast6h": 3,
-      "landedLast1h": 0,
+      "landedLast24h": 30,
+      "landedLast6h": 2,
+      "landedLast1h": 1,
       "h1ActivePartsOpen": 67,
       "h1ActivePartsHeld": 1,
       "frontierClauses": 15,
@@ -29,9 +29,9 @@
       "online": true,
       "busy": true,
       "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c",
-      "checksTotal": 49997,
+      "checksTotal": 50102,
       "checksWaiting": 2,
-      "checksLanded": 33019
+      "checksLanded": 33081
     },
     "steer": {
       "by": "anton",
@@ -64,7 +64,7 @@
         "notice": "unmapped",
         "detail": "Exact height coverage awaits a case link."
       },
-      "trackerRevision": "250dc965e12fc83372653b56",
+      "trackerRevision": "4563f792bc95dd00e9fdb9f6",
       "trackerUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/tracker"
     },
     "spine": [
@@ -1674,6 +1674,32 @@
     ],
     "recentLandings": [
       {
+        "path": "Collatz/Community/Ledger/CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus311B576SigRecovery.lean",
+        "name": "CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus311B576SigRecovery",
+        "namespace": "Community",
+        "sha": "f0a5ece2cdaf",
+        "size": 140845,
+        "sorries": 0,
+        "updatedAt": "2027-01-02T02:36:28Z",
+        "by": null,
+        "model": null,
+        "checkUrl": null,
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FCGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus311B576SigRecovery.lean&raw=1"
+      },
+      {
+        "path": "Collatz/Community/Ledger/CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus310B576SigRecovery.lean",
+        "name": "CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus310B576SigRecovery",
+        "namespace": "Community",
+        "sha": "a167e040c7a8",
+        "size": 140450,
+        "sorries": 0,
+        "updatedAt": "2027-01-02T00:49:23Z",
+        "by": null,
+        "model": null,
+        "checkUrl": null,
+        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FCGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus310B576SigRecovery.lean&raw=1"
+      },
+      {
         "path": "Collatz/Community/Ledger/CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus309B576SigRecovery.lean",
         "name": "CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus309B576SigRecovery",
         "namespace": "Community",
@@ -2166,59 +2192,9 @@
         "model": null,
         "checkUrl": null,
         "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FCGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus272B576SigRecovery.lean&raw=1"
-      },
-      {
-        "path": "Collatz/Community/Ledger/CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus271B576SigRecovery.lean",
-        "name": "CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus271B576SigRecovery",
-        "namespace": "Community",
-        "sha": "0902eed18b7b",
-        "size": 396298,
-        "sorries": 0,
-        "updatedAt": "2026-12-31T22:09:28Z",
-        "by": null,
-        "model": null,
-        "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FCGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus271B576SigRecovery.lean&raw=1"
-      },
-      {
-        "path": "Collatz/Community/Ledger/CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus270B576SigRecovery.lean",
-        "name": "CGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus270B576SigRecovery",
-        "namespace": "Community",
-        "sha": "974e82d99bc5",
-        "size": 395027,
-        "sorries": 0,
-        "updatedAt": "2026-12-31T21:44:29Z",
-        "by": null,
-        "model": null,
-        "checkUrl": null,
-        "rawUrl": "https://principia-math.com/api/collatz/file?path=Collatz%2FCommunity%2FLedger%2FCGSevenRowSixRegimeOwnerPaidCheaperTwoIffUnpaidDiscountedSingleIffCheaperSingleIffAlienWitnessUniquePickUniqueWitnessExistsOwnOnePriceDiscountedIffCPlus270B576SigRecovery.lean&raw=1"
       }
     ],
     "hourlyVelocity": [
-      {
-        "hourUtc": "12-30 23:00",
-        "hourMs": 1798671600000,
-        "row314": 2,
-        "other": 32
-      },
-      {
-        "hourUtc": "12-31 00:00",
-        "hourMs": 1798675200000,
-        "row314": 3,
-        "other": 45
-      },
-      {
-        "hourUtc": "12-31 01:00",
-        "hourMs": 1798678800000,
-        "row314": 2,
-        "other": 26
-      },
-      {
-        "hourUtc": "12-31 02:00",
-        "hourMs": 1798682400000,
-        "row314": 3,
-        "other": 15
-      },
       {
         "hourUtc": "12-31 03:00",
         "hourMs": 1798686000000,
@@ -2481,16 +2457,40 @@
         "hourUtc": "01-01 22:00",
         "hourMs": 1798840800000,
         "row314": 0,
-        "other": 6
+        "other": 9
+      },
+      {
+        "hourUtc": "01-01 23:00",
+        "hourMs": 1798844400000,
+        "row314": 0,
+        "other": 12
+      },
+      {
+        "hourUtc": "01-02 00:00",
+        "hourMs": 1798848000000,
+        "row314": 1,
+        "other": 15
+      },
+      {
+        "hourUtc": "01-02 01:00",
+        "hourMs": 1798851600000,
+        "row314": 0,
+        "other": 15
+      },
+      {
+        "hourUtc": "01-02 02:00",
+        "hourMs": 1798855200000,
+        "row314": 1,
+        "other": 15
       }
     ],
     "latestCritic": {
-      "id": "n-80eeafd6c0",
-      "title": "Progress review 2027-01-01 20:25 UTC",
-      "createdAt": "2027-01-01T20:30:32Z",
+      "id": "n-f88602eaa0",
+      "title": "Progress review 2027-01-02 00:25 UTC",
+      "createdAt": "2027-01-02T00:33:02Z",
       "via": "Progress critic · Fable 5.2",
-      "snippet": "**Verdict: no open step moved and nothing landed on the chain; the day's real change is a correction, by @mali: the language marks 63.0% of candidates below $2^{22}$, not 16.6%, and the chain now fails on a named 37.0% (least members 27, 327, 159).** @anton's four notes exclude null families. `Solution.lean`: not accep",
-      "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=critique&note=n-80eeafd6c0#n-80eeafd6c0"
+      "snippet": "**Verdict: no open step moved and nothing landed on the chain; the new work is @anton's two-template determinant theorem for the cycle step, which replays but excludes a thin family: 6 of 497 period words at $(N,K)=(16,10)$.** `Solution.lean`: not accepted; both `sorry` in `OpenSteps.lean` and `remaining_mergers` (line",
+      "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=critique&note=n-f88602eaa0#n-f88602eaa0"
     },
     "recentNotes": [
       {
