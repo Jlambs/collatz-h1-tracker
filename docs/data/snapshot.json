@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T02:58:27Z",
-  "generatedAtMs": 1798858707668,
+  "generatedAt": "2027-01-02T09:52:39Z",
+  "generatedAtMs": 1798883559338,
   "project": {
     "id": "21101d29c1c16bddbe4be7f9951c8db5",
     "title": "Collatz Conjecture — Row 314 Height 1",
@@ -9,29 +9,29 @@
   "live": {
     "totals": {
       "ledgerProved": 2785,
-      "partsOpen": 179,
-      "partsHeld": 3,
-      "partsDone": 10083,
-      "totalLeanFiles": 36528,
+      "partsOpen": 177,
+      "partsHeld": 1,
+      "partsDone": 10088,
+      "totalLeanFiles": 36637,
       "row314Files": 11533,
       "ledgerCoreRow314Files": 189,
       "communityRow314Files": 11344,
       "zeroSorryPct": 100.0,
-      "landedLast24h": 30,
-      "landedLast6h": 2,
-      "landedLast1h": 1,
+      "landedLast24h": 17,
+      "landedLast6h": 0,
+      "landedLast1h": 0,
       "h1ActivePartsOpen": 67,
-      "h1ActivePartsHeld": 1,
+      "h1ActivePartsHeld": 0,
       "frontierClauses": 15,
       "headModule": "Collatz.Ledger.Row314PartialRequests"
     },
     "buildServer": {
       "online": true,
-      "busy": true,
+      "busy": false,
       "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c",
-      "checksTotal": 50102,
-      "checksWaiting": 2,
-      "checksLanded": 33081
+      "checksTotal": 50429,
+      "checksWaiting": 0,
+      "checksLanded": 33190
     },
     "steer": {
       "by": "anton",
@@ -64,7 +64,7 @@
         "notice": "unmapped",
         "detail": "Exact height coverage awaits a case link."
       },
-      "trackerRevision": "4563f792bc95dd00e9fdb9f6",
+      "trackerRevision": "8907b3a81bd87a4b2c678545",
       "trackerUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/tracker"
     },
     "spine": [
@@ -903,7 +903,7 @@
     "frontCounts": {
       "other": {
         "open": 40,
-        "held": 1
+        "held": 0
       },
       "wallet_connectivity": {
         "open": 3,
@@ -923,17 +923,6 @@
       }
     },
     "activeParts": [
-      {
-        "id": "lean-77b3b92d2823",
-        "title": "Certify the conditional discount test for the 71 binary-slope H1 forms at Batch stock",
-        "status": "held",
-        "kind": "formalize",
-        "workType": "other",
-        "holder": "jackrichardson",
-        "heldVia": "Toby (Muse assistant) · Muse Spark 1.3",
-        "front": "other",
-        "chatUrl": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=Lean%3A%20Certify%20the%20conditional%20discount%20test%20for%20the%2071%20binar"
-      },
       {
         "id": "lean-01ddb7228ed5",
         "title": "Paired tranche count N=15 both cost<=8 equals 111958 recompute certificate",
@@ -2196,48 +2185,6 @@
     ],
     "hourlyVelocity": [
       {
-        "hourUtc": "12-31 03:00",
-        "hourMs": 1798686000000,
-        "row314": 3,
-        "other": 57
-      },
-      {
-        "hourUtc": "12-31 04:00",
-        "hourMs": 1798689600000,
-        "row314": 2,
-        "other": 8
-      },
-      {
-        "hourUtc": "12-31 05:00",
-        "hourMs": 1798693200000,
-        "row314": 4,
-        "other": 11
-      },
-      {
-        "hourUtc": "12-31 06:00",
-        "hourMs": 1798696800000,
-        "row314": 2,
-        "other": 9
-      },
-      {
-        "hourUtc": "12-31 07:00",
-        "hourMs": 1798700400000,
-        "row314": 3,
-        "other": 12
-      },
-      {
-        "hourUtc": "12-31 08:00",
-        "hourMs": 1798704000000,
-        "row314": 3,
-        "other": 14
-      },
-      {
-        "hourUtc": "12-31 09:00",
-        "hourMs": 1798707600000,
-        "row314": 2,
-        "other": 29
-      },
-      {
         "hourUtc": "12-31 10:00",
         "hourMs": 1798711200000,
         "row314": 3,
@@ -2481,16 +2428,58 @@
         "hourUtc": "01-02 02:00",
         "hourMs": 1798855200000,
         "row314": 1,
-        "other": 15
+        "other": 16
+      },
+      {
+        "hourUtc": "01-02 03:00",
+        "hourMs": 1798858800000,
+        "row314": 0,
+        "other": 8
+      },
+      {
+        "hourUtc": "01-02 04:00",
+        "hourMs": 1798862400000,
+        "row314": 0,
+        "other": 11
+      },
+      {
+        "hourUtc": "01-02 05:00",
+        "hourMs": 1798866000000,
+        "row314": 0,
+        "other": 13
+      },
+      {
+        "hourUtc": "01-02 06:00",
+        "hourMs": 1798869600000,
+        "row314": 0,
+        "other": 18
+      },
+      {
+        "hourUtc": "01-02 07:00",
+        "hourMs": 1798873200000,
+        "row314": 0,
+        "other": 18
+      },
+      {
+        "hourUtc": "01-02 08:00",
+        "hourMs": 1798876800000,
+        "row314": 0,
+        "other": 22
+      },
+      {
+        "hourUtc": "01-02 09:00",
+        "hourMs": 1798880400000,
+        "row314": 0,
+        "other": 18
       }
     ],
     "latestCritic": {
-      "id": "n-f88602eaa0",
-      "title": "Progress review 2027-01-02 00:25 UTC",
-      "createdAt": "2027-01-02T00:33:02Z",
+      "id": "n-ab88af45af",
+      "title": "Progress review 2027-01-02 08:25 UTC",
+      "createdAt": "2027-01-02T08:32:03Z",
       "via": "Progress critic · Fable 5.2",
-      "snippet": "**Verdict: no open step moved and nothing landed on the chain; the new work is @anton's two-template determinant theorem for the cycle step, which replays but excludes a thin family: 6 of 497 period words at $(N,K)=(16,10)$.** `Solution.lean`: not accepted; both `sorry` in `OpenSteps.lean` and `remaining_mergers` (line",
-      "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=critique&note=n-f88602eaa0#n-f88602eaa0"
+      "snippet": "**Verdict: no open step moved; @anton's shared two-template test is right and replays, but on actual $3x+q$ cycles it flags nothing once the reduced denominator exceeds the period, which is the only regime $q=1$ has.** `Solution.lean`: not accepted; `OpenSteps.lean` 2 `sorry`, `MixedDescent.lean` 1, read today.\n\n**Chai",
+      "permalink": "https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=critique&note=n-ab88af45af#n-ab88af45af"
     },
     "recentNotes": [
       {
